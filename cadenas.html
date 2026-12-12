@@ -2,14 +2,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Cadenas | E C L I P S E</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style-v2.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style-v2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <script src="carrito.js" defer></script>
   <script src="tienda-v2.js" defer></script>
@@ -49,6 +49,19 @@
       font-size: 11px;
       letter-spacing: 1px;
     }
+
+    .producto.agotado {
+      position: relative;
+    }
+
+    .producto.agotado button,
+    .producto.agotado .boton-carrito-elegante {
+      display: none !important;
+    }
+
+    .producto.agotado img {
+      cursor: default;
+    }
   </style>
 </head>
 
@@ -84,444 +97,292 @@
   <div class="productos-grid">
 
     <!-- =====================================
-         PRODUCTOS ANTIGUOS — 40% DESCUENTO
+         CADENAS ANTIGUAS — 40% DESCUENTO
     ====================================== -->
 
-    <!-- CAD-001 -->
     <div class="producto">
-      <img
-        src="CARPETA CADENAS/Cadena Víbora Plateada.PNG"
-        alt="CAD-001"
-        loading="lazy"
-      >
-
+      <img src="CARPETA CADENAS/Cadena Víbora Plateada.PNG" alt="CAD-001" loading="lazy">
       <h3>CAD-001</h3>
-
       <span class="precio-original">$28.000</span>
       <p class="precio-descuento">$16.800</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-001',16800,'CARPETA CADENAS/Cadena Víbora Plateada.PNG')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-001',16800,'CARPETA CADENAS/Cadena Víbora Plateada.PNG')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-002 -->
     <div class="producto">
-      <img
-        src="CARPETA CADENAS/Cadena Sedusa.PNG"
-        alt="CAD-002"
-        loading="lazy"
-      >
-
+      <img src="CARPETA CADENAS/Cadena Sedusa.PNG" alt="CAD-002" loading="lazy">
       <h3>CAD-002</h3>
-
       <span class="precio-original">$20.000</span>
       <p class="precio-descuento">$12.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-002',12000,'CARPETA CADENAS/Cadena Sedusa.PNG')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-002',12000,'CARPETA CADENAS/Cadena Sedusa.PNG')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-003 -->
     <div class="producto">
-      <img
-        src="ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCONES NEGRO - 28.000"
-        alt="CAD-003"
-        loading="lazy"
-      >
-
+      <img src="ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCONES NEGRO - 28.000" alt="CAD-003" loading="lazy">
       <h3>CAD-003</h3>
-
       <span class="precio-original">$28.000</span>
       <p class="precio-descuento">$16.800</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-003',16800,'ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCONES NEGRO - 28.000')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-003',16800,'ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCONES NEGRO - 28.000')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-004 -->
     <div class="producto">
-      <img
-        src="ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA PLATEADA -  22.000"
-        alt="CAD-004"
-        loading="lazy"
-      >
-
+      <img src="ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA PLATEADA -  22.000" alt="CAD-004" loading="lazy">
       <h3>CAD-004</h3>
-
       <span class="precio-original">$22.000</span>
       <p class="precio-descuento">$13.200</p>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-004',13200,'ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA PLATEADA -  22.000')">Agregar al carrito</button>
+    </div>
 
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-004',13200,'ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA PLATEADA -  22.000')"
-      >
-        Agregar al carrito
-      </button>
+    <div class="producto">
+      <img src="CADENAS 2026/CAD-005.png" alt="CAD-005" loading="lazy">
+      <h3>CAD-005</h3>
+      <span class="precio-original">$12.000</span>
+      <p class="precio-descuento">$7.200</p>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-005',7200,'CADENAS 2026/CAD-005.png')">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="CADENAS 2026/CAD-006.png" alt="CAD-006" loading="lazy">
+      <h3>CAD-006</h3>
+      <span class="precio-original">$10.000</span>
+      <p class="precio-descuento">$6.000</p>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-006',6000,'CADENAS 2026/CAD-006.png')">Agregar al carrito</button>
+    </div>
+
+    <!-- CAD-007 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <img src="CADENAS 2026/CAD-007.png" alt="CAD-007" loading="lazy">
+      <h3>CAD-007</h3>
+      <span class="precio-original">$15.000</span>
+      <p class="precio-descuento">$9.000</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
+
+    <div class="producto">
+      <img src="CADENAS 2026/CAD-008.png" alt="CAD-008" loading="lazy">
+      <h3>CAD-008</h3>
+      <span class="precio-original">$10.000</span>
+      <p class="precio-descuento">$6.000</p>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-008',6000,'CADENAS 2026/CAD-008.png')">Agregar al carrito</button>
     </div>
 
 
     <!-- =====================================
-         PRODUCTOS NUEVOS — PRECIO COMPLETO
+         CADENAS NUEVAS — PRECIO COMPLETO
     ====================================== -->
 
-    <!-- CAD-009 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-009.png"
-        alt="CAD-009"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-009.png" alt="CAD-009" loading="lazy">
       <h3>CAD-009</h3>
       <p>$35.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-009',35000,'CADENAS 2026/CAD-009.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-009',35000,'CADENAS 2026/CAD-009.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-012 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-012.png"
-        alt="CAD-012"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-012.png" alt="CAD-012" loading="lazy">
       <h3>CAD-012</h3>
       <p>$48.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-012',48000,'CADENAS 2026/CAD-012.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-012',48000,'CADENAS 2026/CAD-012.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-014 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-014.png"
-        alt="CAD-014"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-014.png" alt="CAD-014" loading="lazy">
       <h3>CAD-014</h3>
       <p>$48.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-014',48000,'CADENAS 2026/CAD-014.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-014',48000,'CADENAS 2026/CAD-014.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-015 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-015.png"
-        alt="CAD-015"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-015.png" alt="CAD-015" loading="lazy">
       <h3>CAD-015</h3>
       <p>$35.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-015',35000,'CADENAS 2026/CAD-015.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-015',35000,'CADENAS 2026/CAD-015.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-016 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-016.png"
-        alt="CAD-016"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-016.png" alt="CAD-016" loading="lazy">
       <h3>CAD-016</h3>
       <p>$28.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-016',28000,'CADENAS 2026/CAD-016.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-016',28000,'CADENAS 2026/CAD-016.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-017 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-017.png"
-        alt="CAD-017"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-017.png" alt="CAD-017" loading="lazy">
       <h3>CAD-017</h3>
       <p>$28.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-017',28000,'CADENAS 2026/CAD-017.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-017',28000,'CADENAS 2026/CAD-017.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-018 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-018.png"
-        alt="CAD-018"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-018.png" alt="CAD-018" loading="lazy">
       <h3>CAD-018</h3>
       <p>$35.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-018',35000,'CADENAS 2026/CAD-018.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-018',35000,'CADENAS 2026/CAD-018.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-019 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-019.png"
-        alt="CAD-019"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-019.png" alt="CAD-019" loading="lazy">
       <h3>CAD-019</h3>
       <p>$25.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-019',25000,'CADENAS 2026/CAD-019.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-019',25000,'CADENAS 2026/CAD-019.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-020 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-020.png"
-        alt="CAD-020"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-020.png" alt="CAD-020" loading="lazy">
       <h3>CAD-020</h3>
       <p>$8.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-020',8000,'CADENAS 2026/CAD-020.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-020',8000,'CADENAS 2026/CAD-020.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-021 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-021.png"
-        alt="CAD-021"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-021.png" alt="CAD-021" loading="lazy">
       <h3>CAD-021</h3>
       <p>$8.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-021',8000,'CADENAS 2026/CAD-021.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-021',8000,'CADENAS 2026/CAD-021.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-022 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-022.png"
-        alt="CAD-022"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-022.png" alt="CAD-022" loading="lazy">
       <h3>CAD-022</h3>
       <p>$10.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-022',10000,'CADENAS 2026/CAD-022.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-022',10000,'CADENAS 2026/CAD-022.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-023 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-023.png"
-        alt="CAD-023"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-023.png" alt="CAD-023" loading="lazy">
       <h3>CAD-023</h3>
       <p>$38.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-023',38000,'CADENAS 2026/CAD-023.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-023',38000,'CADENAS 2026/CAD-023.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-024 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-024.png"
-        alt="CAD-024"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-024.png" alt="CAD-024" loading="lazy">
       <h3>CAD-024</h3>
       <p>$42.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-024',42000,'CADENAS 2026/CAD-024.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-024',42000,'CADENAS 2026/CAD-024.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-025 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-025.png"
-        alt="CAD-025"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-025.png" alt="CAD-025" loading="lazy">
       <h3>CAD-025</h3>
       <p>$30.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-025',30000,'CADENAS 2026/CAD-025.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-025',30000,'CADENAS 2026/CAD-025.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-026 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-026.png"
-        alt="CAD-026"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-026.png" alt="CAD-026" loading="lazy">
       <h3>CAD-026</h3>
       <p>$30.000</p>
-
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-026',30000,'CADENAS 2026/CAD-026.png')"
-      >
-        Agregar al carrito
-      </button>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-026',30000,'CADENAS 2026/CAD-026.png')">Agregar al carrito</button>
     </div>
 
-    <!-- CAD-027 -->
     <div class="producto nuevo">
       <span class="etiqueta-nuevo">NEW</span>
-
-      <img
-        src="CADENAS 2026/CAD-027.png"
-        alt="CAD-027"
-        loading="lazy"
-      >
-
+      <img src="CADENAS 2026/CAD-027.png" alt="CAD-027" loading="lazy">
       <h3>CAD-027</h3>
       <p>$26.000</p>
+      <button class="boton-carrito-elegante" onclick="addToCart('CAD-027',26000,'CADENAS 2026/CAD-027.png')">Agregar al carrito</button>
+    </div>
 
-      <button
-        class="boton-carrito-elegante"
-        onclick="addToCart('CAD-027',26000,'CADENAS 2026/CAD-027.png')"
-      >
-        Agregar al carrito
-      </button>
+
+    <!-- =====================================
+         DIJES ANTIGUOS — 40% DESCUENTO
+    ====================================== -->
+
+    <div class="producto"><img src="CADENAS 2026/DIJE-001.png" alt="DIJE-001" loading="lazy"><h3>DIJE-001</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-001',13200,'CADENAS 2026/DIJE-001.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-002.png" alt="DIJE-002" loading="lazy"><h3>DIJE-002</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-002',13200,'CADENAS 2026/DIJE-002.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-003.png" alt="DIJE-003" loading="lazy"><h3>DIJE-003</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-003',13200,'CADENAS 2026/DIJE-003.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-004.png" alt="DIJE-004" loading="lazy"><h3>DIJE-004</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-004',13200,'CADENAS 2026/DIJE-004.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-005.png" alt="DIJE-005" loading="lazy"><h3>DIJE-005</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-005',13200,'CADENAS 2026/DIJE-005.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-006.png" alt="DIJE-006" loading="lazy"><h3>DIJE-006</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-006',13200,'CADENAS 2026/DIJE-006.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-007.png" alt="DIJE-007" loading="lazy"><h3>DIJE-007</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-007',13200,'CADENAS 2026/DIJE-007.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-008.png" alt="DIJE-008" loading="lazy"><h3>DIJE-008</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-008',13200,'CADENAS 2026/DIJE-008.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-009.png" alt="DIJE-009" loading="lazy"><h3>DIJE-009</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-009',13200,'CADENAS 2026/DIJE-009.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-010.png" alt="DIJE-010" loading="lazy"><h3>DIJE-010</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-010',13200,'CADENAS 2026/DIJE-010.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-011.png" alt="DIJE-011" loading="lazy"><h3>DIJE-011</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-011',13200,'CADENAS 2026/DIJE-011.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-012.png" alt="DIJE-012" loading="lazy"><h3>DIJE-012</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-012',13200,'CADENAS 2026/DIJE-012.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-013.png" alt="DIJE-013" loading="lazy"><h3>DIJE-013</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-013',13200,'CADENAS 2026/DIJE-013.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-014.png" alt="DIJE-014" loading="lazy"><h3>DIJE-014</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-014',13200,'CADENAS 2026/DIJE-014.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-015.png" alt="DIJE-015" loading="lazy"><h3>DIJE-015</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-015',13200,'CADENAS 2026/DIJE-015.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-016.png" alt="DIJE-016" loading="lazy"><h3>DIJE-016</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-016',13200,'CADENAS 2026/DIJE-016.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-017.png" alt="DIJE-017" loading="lazy"><h3>DIJE-017</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-017',13200,'CADENAS 2026/DIJE-017.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-018.png" alt="DIJE-018" loading="lazy"><h3>DIJE-018</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-018',13200,'CADENAS 2026/DIJE-018.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-019.png" alt="DIJE-019" loading="lazy"><h3>DIJE-019</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-019',13200,'CADENAS 2026/DIJE-019.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-020.png" alt="DIJE-020" loading="lazy"><h3>DIJE-020</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-020',13200,'CADENAS 2026/DIJE-020.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-021.png" alt="DIJE-021" loading="lazy"><h3>DIJE-021</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-021',13200,'CADENAS 2026/DIJE-021.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-022.png" alt="DIJE-022" loading="lazy"><h3>DIJE-022</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-022',13200,'CADENAS 2026/DIJE-022.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-023.png" alt="DIJE-023" loading="lazy"><h3>DIJE-023</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-023',13200,'CADENAS 2026/DIJE-023.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-024.png" alt="DIJE-024" loading="lazy"><h3>DIJE-024</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-024',13200,'CADENAS 2026/DIJE-024.png')">Agregar al carrito</button></div>
+
+    <div class="producto"><img src="CADENAS 2026/DIJE-025.png" alt="DIJE-025" loading="lazy"><h3>DIJE-025</h3><span class="precio-original">$25.000</span><p class="precio-descuento">$15.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-025',15000,'CADENAS 2026/DIJE-025.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-026.png" alt="DIJE-026" loading="lazy"><h3>DIJE-026</h3><span class="precio-original">$36.000</span><p class="precio-descuento">$21.600</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-026',21600,'CADENAS 2026/DIJE-026.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-027.png" alt="DIJE-027" loading="lazy"><h3>DIJE-027</h3><span class="precio-original">$22.000</span><p class="precio-descuento">$13.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-027',13200,'CADENAS 2026/DIJE-027.png')">Agregar al carrito</button></div>
+    <div class="producto"><img src="CADENAS 2026/DIJE-028.png" alt="DIJE-028" loading="lazy"><h3>DIJE-028</h3><span class="precio-original">$7.000</span><p class="precio-descuento">$4.200</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-028',4200,'CADENAS 2026/DIJE-028.png')">Agregar al carrito</button></div>
+
+
+    <!-- =====================================
+         DIJES NUEVOS — PRECIO COMPLETO
+    ====================================== -->
+
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-029.png" alt="DIJE-029" loading="lazy"><h3>DIJE-029</h3><p>$12.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-029',12000,'CADENAS 2026/DIJE-029.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-030.png" alt="DIJE-030" loading="lazy"><h3>DIJE-030</h3><p>$15.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-030',15000,'CADENAS 2026/DIJE-030.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-031.png" alt="DIJE-031" loading="lazy"><h3>DIJE-031</h3><p>$9.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-031',9000,'CADENAS 2026/DIJE-031.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-032.png" alt="DIJE-032" loading="lazy"><h3>DIJE-032</h3><p>$9.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-032',9000,'CADENAS 2026/DIJE-032.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-033.png" alt="DIJE-033" loading="lazy"><h3>DIJE-033</h3><p>$12.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-033',12000,'CADENAS 2026/DIJE-033.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-034.png" alt="DIJE-034" loading="lazy"><h3>DIJE-034</h3><p>$12.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-034',12000,'CADENAS 2026/DIJE-034.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-035.png" alt="DIJE-035" loading="lazy"><h3>DIJE-035</h3><p>$9.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-035',9000,'CADENAS 2026/DIJE-035.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-036.png" alt="DIJE-036" loading="lazy"><h3>DIJE-036</h3><p>$9.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-036',9000,'CADENAS 2026/DIJE-036.png')">Agregar al carrito</button></div>
+    <div class="producto nuevo"><span class="etiqueta-nuevo">NEW</span><img src="CADENAS 2026/DIJE-037.png" alt="DIJE-037" loading="lazy"><h3>DIJE-037</h3><p>$12.000</p><button class="boton-carrito-elegante" onclick="addToCart('DIJE-037',12000,'CADENAS 2026/DIJE-037.png')">Agregar al carrito</button></div>
+
+
+    <!-- =====================================
+         CHARMS ANTIGUOS — 40% DESCUENTO
+    ====================================== -->
+
+    <!-- CHARM-001 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <img src="CADENAS 2026/CHARM-001.png" alt="CHARM-001" loading="lazy">
+      <h3>CHARM-001</h3>
+      <span class="precio-original">$15.000</span>
+      <p class="precio-descuento">$9.000</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
+
+    <div class="producto">
+      <img src="CADENAS 2026/CHARM-003.png" alt="CHARM-003" loading="lazy">
+      <h3>CHARM-003</h3>
+      <span class="precio-original">$12.000</span>
+      <p class="precio-descuento">$7.200</p>
+      <button class="boton-carrito-elegante" onclick="addToCart('CHARM-003',7200,'CADENAS 2026/CHARM-003.png')">Agregar al carrito</button>
+    </div>
+
+    <div class="producto">
+      <img src="CADENAS 2026/CHARM-004.png" alt="CHARM-004" loading="lazy">
+      <h3>CHARM-004</h3>
+      <span class="precio-original">$12.000</span>
+      <p class="precio-descuento">$7.200</p>
+      <button class="boton-carrito-elegante" onclick="addToCart('CHARM-004',7200,'CADENAS 2026/CHARM-004.png')">Agregar al carrito</button>
     </div>
 
   </div>
 </main>
 
-<a
-  href="https://wa.me/573003578712"
-  target="_blank"
-  rel="noopener"
-  class="whatsapp-float"
->
-  <img src="img/whatsapp-icon.png" alt="WhatsApp" />
+<a href="https://wa.me/573003578712" target="_blank" rel="noopener" class="whatsapp-float">
+  <img src="img/whatsapp-icon.png" alt="WhatsApp">
 </a>
 
 <a href="carrito.html" class="carrito-float" title="Ver carrito">
@@ -532,7 +393,6 @@
 <script>
   window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-
     if (header) {
       header.classList.toggle("scrolled", window.scrollY > 50);
     }
@@ -565,10 +425,7 @@
     });
   }
 
-  document.addEventListener(
-    "DOMContentLoaded",
-    actualizarContadorCarrito
-  );
+  document.addEventListener("DOMContentLoaded", actualizarContadorCarrito);
 </script>
 
 </body>
