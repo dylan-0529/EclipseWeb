@@ -3017,3 +3017,8 @@ header.scrolled {
   font-weight: 600;
   letter-spacing: 1px;
 }
+
+
+/* Selector de tamaño para productos con variantes */
+.selector-tamano-label { display:block; margin:0 14px 5px; font-size:13px; }
+.selector-tamano { width:calc(100% - 28px); margin:0 14px 12px; padding:9px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
