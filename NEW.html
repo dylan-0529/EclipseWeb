@@ -1,411 +1,752 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEW | E C L I P S E</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW | E C L I P S E</title>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style-v2.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="carrito.js" defer></script>
+<script src="tienda-v2.js" defer></script>
+<script src="sets-v2.js" defer></script>
+<script src="drawer-carrito.js" defer></script>
+<link rel="icon" href="img/favicon.ico" type="image/x-icon">
 
-  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style-v2.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <script src="carrito.js" defer></script>
-  <script src="tienda-v2.js" defer></script>
-  <script src="sets-v2.js" defer></script>
-  <script src="drawer-carrito.js" defer></script>
-
-  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+.new-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center;margin:10px 0 24px;padding:16px;border:1px solid rgba(0,0,0,.07);border-radius:18px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px)}
+.new-toolbar input,.new-toolbar select{width:100%;min-width:0;padding:12px 14px;border:1px solid rgba(0,0,0,.10);border-radius:999px;background:#fff;color:#2b2b2b;font:13px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.new-toolbar__actions{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.new-toolbar button{padding:9px 14px;border:1px solid rgba(201,165,107,.38);border-radius:999px;background:rgba(201,165,107,.13);cursor:pointer;font:12px system-ui,sans-serif}
+.new-toolbar button.active{background:rgba(201,165,107,.32)}
+.new-results{grid-column:1/-1;color:#777;font:13px system-ui,sans-serif}
+.new-categoria.is-hidden,.new-categoria .producto.is-hidden{display:none!important}
+.new-empty{display:none;padding:28px 12px;text-align:center;color:#777}
+@media(max-width:700px){.new-toolbar{grid-template-columns:1fr}.new-toolbar__actions,.new-results{grid-column:1}}
+</style>
 </head>
 
-<body class="page-new">
+<body class="page-new no-toolbar">
 
 <header>
-  <h1 class="titulo">
-    <a href="index.html" style="text-decoration: none; color: inherit;">E C L I P S E</a>
-  </h1>
-
-  <nav class="menu">
-    <a href="index.html" class="link-menu">Inicio</a>
-    <a href="NEW.html" class="link-menu activo">NEW</a>
-    <a href="anillos.html" class="link-menu">Anillos</a>
-    <a href="aretes.html" class="link-menu">Aretes</a>
-    <a href="cadenas.html" class="link-menu">Cadenas</a>
-    <a href="earcuffs.html" class="link-menu">Earcuffs</a>
-    <a href="pulseras.html" class="link-menu">Pulseras</a>
-    <a href="otros.html" class="link-menu">Otros</a>
-    <a href="contacto.html" class="link-menu">Contacto</a>
-    <a href="sobre-nosotras.html" class="link-menu">Sobre nosotras</a>
-    <a href="carrito.html" class="link-menu"><i class="fas fa-shopping-cart"></i></a>
-  </nav>
+<h1 class="titulo"><a href="index.html" style="text-decoration:none;color:inherit">E C L I P S E</a></h1>
+<nav class="menu">
+<a href="index.html" class="link-menu">Inicio</a>
+<a href="NEW.html" class="link-menu activo">NEW</a>
+<a href="anillos.html" class="link-menu">Anillos</a>
+<a href="aretes.html" class="link-menu">Aretes</a>
+<a href="cadenas.html" class="link-menu">Cadenas</a>
+<a href="earcuffs.html" class="link-menu">Earcuffs</a>
+<a href="pulseras.html" class="link-menu">Pulseras</a>
+<a href="sets.html" class="link-menu">Sets</a>
+<a href="otros.html" class="link-menu">Otros</a>
+<a href="contacto.html" class="link-menu">Contacto</a>
+<a href="sobre-nosotras.html" class="link-menu">Sobre nosotras</a>
+<a href="carrito.html" class="link-menu"><i class="fas fa-shopping-cart"></i></a>
+</nav>
 </header>
 
 <main class="categoria">
-  <h2 class="subtitulo">NEW</h2>
+<h2 class="subtitulo">NEW</h2>
 
+<div class="new-toolbar" aria-label="Filtros y orden de productos nuevos">
+<input id="new-search" type="search" placeholder="Buscar por código (ej. ARE-008)" aria-label="Buscar por código">
 
-  <h3 class="subseccion">Cinturones</h3>
+<select id="new-category" aria-label="Filtrar por categoría">
+<option value="all">Todas las categorías</option>
+<option value="Anillos">Anillos</option>
+<option value="Aretes">Aretes (incluye candongas)</option>
+<option value="Cadenas">Cadenas (incluye dijes)</option>
+<option value="Pulseras">Pulseras</option>
+<option value="Sets">Sets</option>
+<option value="Otros">Otros</option>
+</select>
 
-  <div class="productos-grid">
+<select id="new-sort" aria-label="Ordenar productos">
+<option value="default">Orden: original</option>
+<option value="price-asc">Precio: menor a mayor</option>
+<option value="price-desc">Precio: mayor a menor</option>
+<option value="code-asc">Código: A a Z</option>
+<option value="code-desc">Código: Z a A</option>
+</select>
 
-    <div class="producto">
-      <img src="ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN PLAYA - 45.000" alt="Cinturón Playa" />
-      <h3>Cinturón Playa</h3>
-      <p>$45.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cinturón Playa', 45000, 'ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN PLAYA - 45.000')">
-        Agregar al carrito
-      </button>
-    </div>
-    
-    <div class="producto">
-      <img src="ECLIPSE NUEVO ENERO/Cinturones/Diseño sin título - 13.png" alt="Cinturón Circular" />
-      <h3>Cinturón Circular</h3>
-      <p>$40.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cinturón Circular', 40000, 'ECLIPSE NUEVO ENERO/Cinturones/Diseño sin título - 13.png')">
-        Agregar al carrito
-      </button>
-    </div>
+<div class="new-toolbar__actions">
+<button type="button" id="new-favorites"><i class="fa-regular fa-heart"></i> Favoritos</button>
+<button type="button" id="new-clear">Limpiar filtros</button>
+</div>
 
-    <div class="producto">
-      <img src="ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN SOL - 40.000" alt="Cinturón Sol" />
-      <h3>Cinturón Sol</h3>
-      <p>$40.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cinturón Sol', 40000, 'ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN SOL - 40.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<div class="new-results" id="new-results" aria-live="polite">87 productos</div>
+</div>
 
-  </div>
+<!-- ANILLOS -->
+<section class="new-categoria" data-seccion="Anillos">
+<h3 class="subseccion">Anillos</h3>
+<div class="productos-grid">
 
+<article class="producto nuevo" data-codigo="ANI-002">
+<img src="ANILLOS 2026/ANI-002.png" alt="ANI-002" loading="lazy">
+<h3>ANI-002</h3><p>$18.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-002',18000,'ANILLOS 2026/ANI-002.png')">Agregar al carrito</button>
+</article>
 
-  <!-- =======================
-       ARETES
-  ======================== -->
-  <h3 class="subseccion">Aretes</h3>
-  <div class="productos-grid">
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/ARETES BICIRCON - 22.000" alt="Aretes Bicircon" />
-      <h3>Aretes Bicircon</h3>
-      <p>$22.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Bicircon', 22000, 'ECLIPSE NUEVO ENERO/Aretes/ARETES BICIRCON - 22.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-003">
+<img src="ANILLOS 2026/ANI-003.png" alt="ANI-003" loading="lazy">
+<h3>ANI-003</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-003',20000,'ANILLOS 2026/ANI-003.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/ARETES CEREZA - 22.000" alt="Aretes Cereza" />
-      <h3>Aretes Cereza</h3>
-      <p>$22.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Cereza', 22000, 'ECLIPSE NUEVO ENERO/Aretes/ARETES CEREZA - 22.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-004">
+<img src="ANILLOS 2026/ANI-004.png" alt="ANI-004" loading="lazy">
+<h3>ANI-004</h3><p>$18.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-004',18000,'ANILLOS 2026/ANI-004.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/ARETES CEREZA VINO -  22.000" alt="Aretes Cereza Vino" />
-      <h3>Aretes Cereza Vino</h3>
-      <p>$22.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Cereza Vino', 22000, 'ECLIPSE NUEVO ENERO/Aretes/ARETES CEREZA VINO -  22.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-005">
+<img src="ANILLOS 2026/ANI-005.png" alt="ANI-005" loading="lazy">
+<h3>ANI-005</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-005',20000,'ANILLOS 2026/ANI-005.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/ARETES ECLIPSE - 28.000" alt="Aretes Eclipse" />
-      <h3>Aretes Eclipse</h3>
-      <p>$28.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Eclipse', 28000, 'ECLIPSE NUEVO ENERO/Aretes/ARETES ECLIPSE - 28.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-006">
+<img src="ANILLOS 2026/ANI-006.png" alt="ANI-006" loading="lazy">
+<h3>ANI-006</h3><p>$24.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-006',24000,'ANILLOS 2026/ANI-006.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/ARETES FRESA -  22.000" alt="Aretes Fresa" />
-      <h3>Aretes Fresa</h3>
-      <p>$22.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Fresa', 22000, 'ECLIPSE NUEVO ENERO/Aretes/ARETES FRESA -  22.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-007">
+<img src="ANILLOS 2026/ANI-007.png" alt="ANI-007" loading="lazy">
+<h3>ANI-007</h3><p>$24.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-007',24000,'ANILLOS 2026/ANI-007.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/ARETES GOTA PLATEADO - 26.000" alt="Aretes Gota Plateado" />
-      <h3>Aretes Gota Plateado</h3>
-      <p>$26.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Gota Plateado', 26000, 'ECLIPSE NUEVO ENERO/Aretes/ARETES GOTA PLATEADO - 26.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-008">
+<img src="ANILLOS 2026/ANI-008.png" alt="ANI-008" loading="lazy">
+<h3>ANI-008</h3><p>$18.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-008',18000,'ANILLOS 2026/ANI-008.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/ARETES NIEVE - 24.000" alt="Aretes Nieve" />
-      <h3>Aretes Nieve</h3>
-      <p>$24.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Nieve', 24000, 'ECLIPSE NUEVO ENERO/Aretes/ARETES NIEVE - 24.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-009">
+<img src="ANILLOS 2026/ANI-009.png" alt="ANI-009" loading="lazy">
+<h3>ANI-009</h3><p>$25.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-009',25000,'ANILLOS 2026/ANI-009.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/CANDONGAS CEREZA - 25.000" alt="Candongas Cereza" />
-      <h3>Candongas Cereza</h3>
-      <p>$25.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Candongas Cereza', 25000, 'ECLIPSE NUEVO ENERO/Aretes/CANDONGAS CEREZA - 25.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-010">
+<img src="ANILLOS 2026/ANI-010.png" alt="ANI-010" loading="lazy">
+<h3>ANI-010</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-010',28000,'ANILLOS 2026/ANI-010.png')">Agregar al carrito</button>
+</article>
 
+<article class="producto nuevo" data-codigo="ANI-011">
+<img src="ANILLOS 2026/ANI-011.png" alt="ANI-011" loading="lazy">
+<h3>ANI-011</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-011',20000,'ANILLOS 2026/ANI-011.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/Untitled design - 2.PNG" alt="Aretes Francia" />
-      <h3>Aretes Francia</h3>
-      <p>$24.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Francia', 24000, 'ECLIPSE NUEVO ENERO/Aretes/Untitled design - 2.PNG')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-012">
+<img src="ANILLOS 2026/ANI-012.png" alt="ANI-012" loading="lazy">
+<h3>ANI-012</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-012',20000,'ANILLOS 2026/ANI-012.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Aretes/Untitled design - 3.PNG" alt="Aretes Diva" />
-      <h3>Aretes Diva</h3>
-      <p>$22.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Aretes Diva', 22000, 'ECLIPSE NUEVO ENERO/Aretes/Untitled design - 3.PNG')">
-        Agregar al carrito
-      </button>
-    </div>
-  </div>
+<article class="producto nuevo" data-codigo="ANI-013">
+<img src="ANILLOS 2026/ANI-013.png" alt="ANI-013" loading="lazy">
+<h3>ANI-013</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-013',20000,'ANILLOS 2026/ANI-013.png')">Agregar al carrito</button>
+</article>
 
-  <!-- =======================
-       CADENAS
-  ======================== -->
-  <h3 class="subseccion">Cadenas</h3>
-  <div class="productos-grid">
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Cadenas/CADENA CEREZA - 25.000" alt="Cadena Cereza" />
-      <h3>Cadena Cereza</h3>
-      <p>$25.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cadena Cereza', 25000, 'ECLIPSE NUEVO ENERO/Cadenas/CADENA CEREZA - 25.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ANI-014">
+<img src="ANILLOS 2026/ANI-014.png" alt="ANI-014" loading="lazy">
+<h3>ANI-014</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ANI-014',20000,'ANILLOS 2026/ANI-014.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Cadenas/CADENA CORAZÓN CHUNKY - 30.000" alt="Cadena Corazón Chunky" />
-      <h3>Cadena Corazón Chunky</h3>
-      <p>$30.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cadena Corazón Chunky', 30000, 'ECLIPSE NUEVO ENERO/Cadenas/CADENA CORAZÓN CHUNKY - 30.000')">
-        Agregar al carrito
-      </button>
-    </div>
+</div>
+</section>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA DORADO - 22.000" alt="Cadena Gota Dorado" />
-      <h3>Cadena Gota Dorado</h3>
-      <p>$22.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cadena Gota Dorado', 22000, 'ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA DORADO - 22.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<!-- ARETES: INCLUYE CANDONGAS -->
+<section class="new-categoria" data-seccion="Aretes">
+<h3 class="subseccion">Aretes</h3>
+<div class="productos-grid">
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA PLATEADA -  22.000" alt="Cadena Gota Plateada" />
-      <h3>Cadena Gota Plateada</h3>
-      <p>$22.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cadena Gota Plateada', 22000, 'ECLIPSE NUEVO ENERO/Cadenas/CADENA GOTA PLATEADA -  22.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="CAN-003">
+<img src="CANDONGAS 2026/CAN-003.png" alt="CAN-003" loading="lazy">
+<h3>CAN-003</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-003',28000,'CANDONGAS 2026/CAN-003.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCON BLANCO - 28.000" alt="Gargantilla Circon Blanco" />
-      <h3>Gargantilla Circon Blanco</h3>
-      <p>$28.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Gargantilla Circon Blanco', 28000, 'ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCON BLANCO - 28.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="CAN-004">
+<img src="CANDONGAS 2026/CAN-004.png" alt="CAN-004" loading="lazy">
+<h3>CAN-004</h3><p>$24.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-004',24000,'CANDONGAS 2026/CAN-004.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCONES NEGRO - 28.000" alt="Gargantilla Circones Negros" />
-      <h3>Gargantilla Circones Negros</h3>
-      <p>$28.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Gargantilla Circones Negros', 28000, 'ECLIPSE NUEVO ENERO/Cadenas/GARGANTILLA CIRCONES NEGRO - 28.000')">
-        Agregar al carrito
-      </button>
-    </div>
-  </div>
+<article class="producto nuevo" data-codigo="CAN-005">
+<img src="CANDONGAS 2026/CAN-005.png" alt="CAN-005" loading="lazy">
+<h3>CAN-005</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-005',20000,'CANDONGAS 2026/CAN-005.png')">Agregar al carrito</button>
+</article>
 
-  <!-- =======================
-       PULSERAS
-  ======================== -->
-  <h3 class="subseccion">Pulseras</h3>
-  <div class="productos-grid">
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA CEREZA - 28.000" alt="Pulsera Cereza" />
-      <h3>Pulsera Cereza</h3>
-      <p>$28.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Pulsera Cereza', 28000, 'ECLIPSE NUEVO ENERO/Pulseras/PULSERA CEREZA - 28.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="CAN-006">
+<img src="CANDONGAS 2026/CAN-006.png" alt="CAN-006" loading="lazy">
+<h3>CAN-006</h3><p>$22.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-006',22000,'CANDONGAS 2026/CAN-006.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA CORAZÓN CIRCON - 28.000" alt="Pulsera Corazón Circon" />
-      <h3>Pulsera Corazón Circon</h3>
-      <p>$28.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Pulsera Corazón Circon', 28000, 'ECLIPSE NUEVO ENERO/Pulseras/PULSERA CORAZÓN CIRCON - 28.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="CAN-007">
+<img src="CANDONGAS 2026/CAN-007.png" alt="CAN-007" loading="lazy">
+<h3>CAN-007</h3><p>$26.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-007',26000,'CANDONGAS 2026/CAN-007.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA CRUZ - 35.000" alt="Pulsera Cruz" />
-      <h3>Pulsera Cruz</h3>
-      <p>$35.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Pulsera Cruz', 35000, 'ECLIPSE NUEVO ENERO/Pulseras/PULSERA CRUZ - 35.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="CAN-009">
+<img src="CANDONGAS 2026/CAN-009.png" alt="CAN-009" loading="lazy">
+<h3>CAN-009</h3><p>$24.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-009',24000,'CANDONGAS 2026/CAN-009.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA ECLIPSE - 35.000" alt="Pulsera Eclipse" />
-      <h3>Pulsera Eclipse</h3>
-      <p>$35.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Pulsera Eclipse', 35000, 'ECLIPSE NUEVO ENERO/Pulseras/PULSERA ECLIPSE - 35.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="CAN-010">
+<img src="CANDONGAS 2026/CAN-010.png" alt="CAN-010" loading="lazy">
+<h3>CAN-010</h3><p>$26.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-010',26000,'CANDONGAS 2026/CAN-010.png')">Agregar al carrito</button>
+</article>
 
+<article class="producto nuevo" data-codigo="ARE-008">
+<img src="ARETES 2026/ARE-008.png" alt="ARE-008" loading="lazy">
+<h3>ARE-008</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-008',28000,'ARETES 2026/ARE-008.png')">Agregar al carrito</button>
+</article>
 
+<article class="producto nuevo" data-codigo="ARE-009">
+<img src="ARETES 2026/ARE-009.png" alt="ARE-009" loading="lazy">
+<h3>ARE-009</h3><p>$35.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-009',35000,'ARETES 2026/ARE-009.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA TIMÓN - 25.000" alt="Pulsera Timón" />
-      <h3>Pulsera Timón</h3>
-      <p>$25.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Pulsera Timón', 25000, 'ECLIPSE NUEVO ENERO/Pulseras/PULSERA TIMÓN - 25.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ARE-010">
+<img src="ARETES 2026/ARE-010.png" alt="ARE-010" loading="lazy">
+<h3>ARE-010</h3><p>$35.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-010',35000,'ARETES 2026/ARE-010.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA TRÉBOL VERDE - 25.000" alt="Pulsera Trébol Verde" />
-      <h3>Pulsera Trébol Verde</h3>
-      <p>$25.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Pulsera Trébol Verde', 25000, 'ECLIPSE NUEVO ENERO/Pulseras/PULSERA TRÉBOL VERDE - 25.000')">
-        Agregar al carrito
-      </button>
-    </div>
+<article class="producto nuevo" data-codigo="ARE-011">
+<img src="ARETES 2026/ARE-011.png" alt="ARE-011" loading="lazy">
+<h3>ARE-011</h3><p>$48.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-011',48000,'ARETES 2026/ARE-011.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA TRÉBOL- 25.000" alt="Pulsera Trébol" />
-      <h3>Pulsera Trébol</h3>
-      <p>$25.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Pulsera Trébol', 25000, 'ECLIPSE NUEVO ENERO/Pulseras/PULSERA TRÉBOL- 25.000')">
-        Agregar al carrito
-      </button>
-    </div>
-  </div>
+<article class="producto nuevo" data-codigo="ARE-012">
+<img src="ARETES 2026/ARE-012.png" alt="ARE-012" loading="lazy">
+<h3>ARE-012</h3><p>$26.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-012',26000,'ARETES 2026/ARE-012.png')">Agregar al carrito</button>
+</article>
 
-  <!-- =======================
-       SETS (precio fijo)
-  ======================== -->
-  <h3 class="subseccion">Sets</h3>
+<article class="producto nuevo" data-codigo="ARE-013">
+<img src="ARETES 2026/ARE-013.png" alt="ARE-013" loading="lazy">
+<h3>ARE-013</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-013',30000,'ARETES 2026/ARE-013.png')">Agregar al carrito</button>
+</article>
 
-  <div class="productos-grid">
+<article class="producto nuevo" data-codigo="ARE-014">
+<img src="ARETES 2026/ARE-014.png" alt="ARE-014" loading="lazy">
+<h3>ARE-014</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-014',30000,'ARETES 2026/ARE-014.png')">Agregar al carrito</button>
+</article>
 
-    <div class="producto-set doble">
-      <div class="producto-set-imagen">
-        <img src="ECLIPSE NUEVO ENERO/Sets/SET GUCCI PLATEADO - 40.000" alt="Set Gucci Plateado" />
-      </div>
-      <div class="producto-set-detalles">
-        <h3>Set Gucci Plateado</h3>
-        <p class="precio-set fijo">$40.000</p>
-        <button class="boton-carrito-elegante"
-          onclick="addToCart('Set Gucci Plateado', 40000, 'ECLIPSE NUEVO ENERO/Sets/SET GUCCI PLATEADO - 40.000')">
-          Agregar al carrito
-        </button>
-      </div>
-    </div>
+<article class="producto nuevo" data-codigo="ARE-015">
+<img src="ARETES 2026/ARE-015.png" alt="ARE-015" loading="lazy">
+<h3>ARE-015</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-015',28000,'ARETES 2026/ARE-015.png')">Agregar al carrito</button>
+</article>
 
+<article class="producto nuevo" data-codigo="ARE-016">
+<img src="ARETES 2026/ARE-016.png" alt="ARE-016" loading="lazy">
+<h3>ARE-016</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('ARE-016',28000,'ARETES 2026/ARE-016.png')">Agregar al carrito</button>
+</article>
 
-  </div>
+<article class="producto nuevo" data-codigo="CAN-011">
+<img src="CANDONGAS 2026/CAN-011.png" alt="CAN-011" loading="lazy">
+<h3>CAN-011</h3><p>$18.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-011',18000,'CANDONGAS 2026/CAN-011.png')">Agregar al carrito</button>
+</article>
 
- 
+<article class="producto nuevo" data-codigo="CAN-012">
+<img src="CANDONGAS 2026/CAN-012.png" alt="CAN-012" loading="lazy">
+<h3>CAN-012</h3><p>$16.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-012',16000,'CANDONGAS 2026/CAN-012.png')">Agregar al carrito</button>
+</article>
 
-  <h3 class="subseccion">Tobilleras</h3>
-  <div class="productos-grid">
-    <div class="producto nuevo">
-      <img src="ECLIPSE NUEVO ENERO\Tobilleras\TOBILLERAS BALINES - 16.000" alt="Tobillera Balines" />
-      <h3>Tobillera Balines</h3>
-      <p>$16.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Tobillera Balines', 16000, 'ECLIPSE NUEVO ENERO\Tobilleras\TOBILLERAS BALINES - 16.000')">
-        Agregar al carrito
-      </button>
-    </div>
-    </div>
+<article class="producto nuevo" data-codigo="CAN-013">
+<img src="CANDONGAS 2026/CAN-013.png" alt="CAN-013" loading="lazy">
+<h3>CAN-013</h3><p>$18.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-013',18000,'CANDONGAS 2026/CAN-013.png')">Agregar al carrito</button>
+</article>
 
+<article class="producto nuevo" data-codigo="CAN-014">
+<img src="CANDONGAS 2026/CAN-014.png" alt="CAN-014" loading="lazy">
+<h3>CAN-014</h3><p>$40.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-014',40000,'CANDONGAS 2026/CAN-014.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAN-015">
+<img src="CANDONGAS 2026/CAN-015.png" alt="CAN-015" loading="lazy">
+<h3>CAN-015</h3><p>$18.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-015',18000,'CANDONGAS 2026/CAN-015.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAN-016">
+<img src="CANDONGAS 2026/CAN-016.png" alt="CAN-016" loading="lazy">
+<h3>CAN-016</h3><p>$16.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-016',16000,'CANDONGAS 2026/CAN-016.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAN-017">
+<img src="CANDONGAS 2026/CAN-017.png" alt="CAN-017" loading="lazy">
+<h3>CAN-017</h3><p>$24.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-017',24000,'CANDONGAS 2026/CAN-017.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAN-018">
+<img src="CANDONGAS 2026/CAN-018.png" alt="CAN-018" loading="lazy">
+<h3>CAN-018</h3><p>$26.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-018',26000,'CANDONGAS 2026/CAN-018.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAN-019">
+<img src="CANDONGAS 2026/CAN-019.png" alt="CAN-019" loading="lazy">
+<h3>CAN-019</h3><p>$24.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-019',24000,'CANDONGAS 2026/CAN-019.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAN-020">
+<img src="CANDONGAS 2026/CAN-020.png" alt="CAN-020" loading="lazy">
+<h3>CAN-020</h3><p>$22.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAN-020',22000,'CANDONGAS 2026/CAN-020.png')">Agregar al carrito</button>
+</article>
+
+</div>
+</section>
+
+<!-- CADENAS: INCLUYE DIJES -->
+<section class="new-categoria" data-seccion="Cadenas">
+<h3 class="subseccion">Cadenas</h3>
+<div class="productos-grid">
+
+<article class="producto nuevo" data-codigo="CAD-009">
+<img src="CADENAS 2026/CAD-009.png" alt="CAD-009" loading="lazy">
+<h3>CAD-009</h3><p>$32.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-009',32000,'CADENAS 2026/CAD-009.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-012">
+<img src="CADENAS 2026/CAD-012.png" alt="CAD-012" loading="lazy">
+<h3>CAD-012</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-012',28000,'CADENAS 2026/CAD-012.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-014">
+<img src="CADENAS 2026/CAD-014.png" alt="CAD-014" loading="lazy">
+<h3>CAD-014</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-014',30000,'CADENAS 2026/CAD-014.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-015">
+<img src="CADENAS 2026/CAD-015.png" alt="CAD-015" loading="lazy">
+<h3>CAD-015</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-015',28000,'CADENAS 2026/CAD-015.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-016">
+<img src="CADENAS 2026/CAD-016.png" alt="CAD-016" loading="lazy">
+<h3>CAD-016</h3><p>$35.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-016',35000,'CADENAS 2026/CAD-016.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-017">
+<img src="CADENAS 2026/CAD-017.png" alt="CAD-017" loading="lazy">
+<h3>CAD-017</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-017',28000,'CADENAS 2026/CAD-017.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-018">
+<img src="CADENAS 2026/CAD-018.png" alt="CAD-018" loading="lazy">
+<h3>CAD-018</h3><p>$32.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-018',32000,'CADENAS 2026/CAD-018.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-019">
+<img src="CADENAS 2026/CAD-019.png" alt="CAD-019" loading="lazy">
+<h3>CAD-019</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-019',30000,'CADENAS 2026/CAD-019.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-025">
+<img src="CADENAS 2026/CAD-025.png" alt="CAD-025" loading="lazy">
+<h3>CAD-025</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-025',28000,'CADENAS 2026/CAD-025.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-026">
+<img src="CADENAS 2026/CAD-026.png" alt="CAD-026" loading="lazy">
+<h3>CAD-026</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-026',30000,'CADENAS 2026/CAD-026.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-027">
+<img src="CADENAS 2026/CAD-027.png" alt="CAD-027" loading="lazy">
+<h3>CAD-027</h3><p>$32.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-027',32000,'CADENAS 2026/CAD-027.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="CAD-023">
+<img src="CADENAS 2026/CAD-23.png" alt="CAD-023" loading="lazy">
+<h3>CAD-023</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-023',28000,'CADENAS 2026/CAD-23.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-029">
+<img src="CADENAS 2026/DIJE-029.png" alt="DIJE-029" loading="lazy">
+<h3>DIJE-029</h3><p>$12.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-029',12000,'CADENAS 2026/DIJE-029.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-030">
+<img src="CADENAS 2026/DIJE-030.png" alt="DIJE-030" loading="lazy">
+<h3>DIJE-030</h3><p>$14.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-030',14000,'CADENAS 2026/DIJE-030.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-031">
+<img src="CADENAS 2026/DIJE-031.png" alt="DIJE-031" loading="lazy">
+<h3>DIJE-031</h3><p>$14.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-031',14000,'CADENAS 2026/DIJE-031.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-032">
+<img src="CADENAS 2026/DIJE-032.png" alt="DIJE-032" loading="lazy">
+<h3>DIJE-032</h3><p>$16.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-032',16000,'CADENAS 2026/DIJE-032.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-033">
+<img src="CADENAS 2026/DIJE-033.png" alt="DIJE-033" loading="lazy">
+<h3>DIJE-033</h3><p>$14.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-033',14000,'CADENAS 2026/DIJE-033.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-034">
+<img src="CADENAS 2026/DIJE-034.png" alt="DIJE-034" loading="lazy">
+<h3>DIJE-034</h3><p>$16.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-034',16000,'CADENAS 2026/DIJE-034.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-035">
+<img src="CADENAS 2026/DIJE-035.png" alt="DIJE-035" loading="lazy">
+<h3>DIJE-035</h3><p>$14.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-035',14000,'CADENAS 2026/DIJE-035.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-036">
+<img src="CADENAS 2026/DIJE-036.png" alt="DIJE-036" loading="lazy">
+<h3>DIJE-036</h3><p>$16.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-036',16000,'CADENAS 2026/DIJE-036.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="DIJE-037">
+<img src="CADENAS 2026/DIJE-037.png" alt="DIJE-037" loading="lazy">
+<h3>DIJE-037</h3><p>$16.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('DIJE-037',16000,'CADENAS 2026/DIJE-037.png')">Agregar al carrito</button>
+</article>
+
+</div>
+</section>
+
+<!-- PULSERAS -->
+<section class="new-categoria" data-seccion="Pulseras">
+<h3 class="subseccion">Pulseras</h3>
+<div class="productos-grid">
+
+<article class="producto nuevo" data-codigo="PUL-013">
+<img src="PULSERAS 2026/PUL-013.png" alt="PUL-013" loading="lazy">
+<h3>PUL-013</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-013',28000,'PULSERAS 2026/PUL-013.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-014">
+<img src="PULSERAS 2026/PUL-014.png" alt="PUL-014" loading="lazy">
+<h3>PUL-014</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-014',30000,'PULSERAS 2026/PUL-014.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-015">
+<img src="PULSERAS 2026/PUL-015.png" alt="PUL-015" loading="lazy">
+<h3>PUL-015</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-015',28000,'PULSERAS 2026/PUL-015.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-016">
+<img src="PULSERAS 2026/PUL-016.png" alt="PUL-016" loading="lazy">
+<h3>PUL-016</h3><p>$25.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-016',25000,'PULSERAS 2026/PUL-016.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-017">
+<img src="PULSERAS 2026/PUL-017.png" alt="PUL-017" loading="lazy">
+<h3>PUL-017</h3><p>$22.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-017',22000,'PULSERAS 2026/PUL-017.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-018">
+<img src="PULSERAS 2026/PUL-018.png" alt="PUL-018" loading="lazy">
+<h3>PUL-018</h3><p>$26.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-018',26000,'PULSERAS 2026/PUL-018.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-019">
+<img src="PULSERAS 2026/PUL-019.png" alt="PUL-019" loading="lazy">
+<h3>PUL-019</h3><p>$32.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-019',32000,'PULSERAS 2026/PUL-019.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-020">
+<img src="PULSERAS 2026/PUL-020.png" alt="PUL-020" loading="lazy">
+<h3>PUL-020</h3><p>$35.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-020',35000,'PULSERAS 2026/PUL-020.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-021">
+<img src="PULSERAS 2026/PUL-021.png" alt="PUL-021" loading="lazy">
+<h3>PUL-021</h3><p>$26.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-021',26000,'PULSERAS 2026/PUL-021.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-022">
+<img src="PULSERAS 2026/PUL-022.png" alt="PUL-022" loading="lazy">
+<h3>PUL-022</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-022',28000,'PULSERAS 2026/PUL-022.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-023">
+<img src="PULSERAS 2026/PUL-023.png" alt="PUL-023" loading="lazy">
+<h3>PUL-023</h3><p>$25.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-023',25000,'PULSERAS 2026/PUL-023.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-024">
+<img src="PULSERAS 2026/PUL-024.png" alt="PUL-024" loading="lazy">
+<h3>PUL-024</h3><p>$25.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-024',25000,'PULSERAS 2026/PUL-024.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="PUL-025">
+<img src="PULSERAS 2026/PUL-025.png" alt="PUL-025" loading="lazy">
+<h3>PUL-025</h3><p>$25.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-025',25000,'PULSERAS 2026/PUL-025.png')">Agregar al carrito</button>
+</article>
+
+</div>
+</section>
+
+<!-- SETS -->
+<section class="new-categoria" data-seccion="Sets">
+<h3 class="subseccion">Sets</h3>
+<div class="productos-grid">
+
+<article class="producto nuevo" data-codigo="SET-005">
+<img src="SETS 2026/SET-005.png" alt="SET-005" loading="lazy">
+<h3>SET-005</h3><p>$40.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-005',40000,'SETS 2026/SET-005.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-006">
+<img src="SETS 2026/SET-006.png" alt="SET-006" loading="lazy">
+<h3>SET-006</h3><p>$45.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-006',45000,'SETS 2026/SET-006.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-007">
+<img src="SETS 2026/SET-007.png" alt="SET-007" loading="lazy">
+<h3>SET-007</h3><p>$45.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-007',45000,'SETS 2026/SET-007.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-008">
+<img src="SETS 2026/SET-008.png" alt="SET-008" loading="lazy">
+<h3>SET-008</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-008',28000,'SETS 2026/SET-008.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-009">
+<img src="SETS 2026/SET-009.png" alt="SET-009" loading="lazy">
+<h3>SET-009</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-009',28000,'SETS 2026/SET-009.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-010">
+<img src="SETS 2026/SET-010.png" alt="SET-010" loading="lazy">
+<h3>SET-010</h3><p>$42.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-010',42000,'SETS 2026/SET-010.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-011">
+<img src="SETS 2026/SET-011.png" alt="SET-011" loading="lazy">
+<h3>SET-011</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-011',28000,'SETS 2026/SET-011.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-012">
+<img src="SETS 2026/SET-012.png" alt="SET-012" loading="lazy">
+<h3>SET-012</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-012',30000,'SETS 2026/SET-012.png')">Agregar al carrito</button>
+</article>
+
+<article class="producto nuevo" data-codigo="SET-013">
+<img src="SETS 2026/SET-013.png" alt="SET-013" loading="lazy">
+<h3>SET-013</h3><p>$36.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('SET-013',36000,'SETS 2026/SET-013.png')">Agregar al carrito</button>
+</article>
+
+</div>
+</section>
+
+<!-- OTROS: TOBILLERAS -->
+<section class="new-categoria" data-seccion="Otros">
+<h3 class="subseccion">Otros</h3>
+<div class="productos-grid">
+
+<article class="producto nuevo" data-codigo="TOB-001">
+<img src="TOBILLERAS 2026/TOB-001.png" alt="TOB-001" loading="lazy">
+<h3>TOB-001</h3><p>$20.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('TOB-001',20000,'TOBILLERAS 2026/TOB-001.png')">Agregar al carrito</button>
+</article>
+
+</div>
+</section>
+
+<p class="new-empty" id="new-empty">No hay productos que coincidan con tu búsqueda.</p>
 </main>
 
 <a href="https://wa.me/573003578712" target="_blank" rel="noopener" class="whatsapp-float">
-  <img src="img/whatsapp-icon.png" alt="WhatsApp">
+<img src="img/whatsapp-icon.png" alt="WhatsApp">
 </a>
 
 <a href="carrito.html" class="carrito-float" title="Ver carrito">
-  <i class="fas fa-shopping-cart"></i>
-  <span id="contador-carrito">0</span>
+<i class="fas fa-shopping-cart"></i>
+<span id="contador-carrito">0</span>
 </a>
 
 <script>
-  window.addEventListener("scroll", function () {
-    const header = document.querySelector("header");
-    header.classList.toggle("scrolled", window.scrollY > 50);
+window.addEventListener("scroll",function(){
+ const h=document.querySelector("header");
+ if(h)h.classList.toggle("scrolled",window.scrollY>50);
+});
+
+document.addEventListener("DOMContentLoaded",function(){
+ const search=document.getElementById("new-search");
+ const category=document.getElementById("new-category");
+ const sort=document.getElementById("new-sort");
+ const favorites=document.getElementById("new-favorites");
+ const clear=document.getElementById("new-clear");
+ const results=document.getElementById("new-results");
+ const empty=document.getElementById("new-empty");
+ const sections=Array.from(document.querySelectorAll(".new-categoria"));
+ let onlyFavorites=false;
+
+ function wishlist(){
+  try{return JSON.parse(localStorage.getItem("wishlist"))||[]}
+  catch(e){return[]}
+ }
+
+ function favorite(code){
+  return wishlist().some(x=>x.nombre===code);
+ }
+
+ function render(){
+  const term=search.value.trim().toUpperCase();
+  const cat=category.value;
+  let total=0;
+
+  sections.forEach(section=>{
+   const sectionCat=section.dataset.seccion;
+   const grid=section.querySelector(".productos-grid");
+   const cards=Array.from(grid.querySelectorAll(".producto"));
+
+   let shown=cards.filter(card=>
+    (cat==="all"||cat===sectionCat)&&
+    (!term||(card.dataset.codigo||"").includes(term))&&
+    (!onlyFavorites||favorite(card.dataset.codigo))
+   );
+
+   if(sort.value==="price-asc"){
+    shown.sort((a,b)=>
+     Number(a.querySelector("p").textContent.replace(/\D/g,""))-
+     Number(b.querySelector("p").textContent.replace(/\D/g,""))
+    );
+   }
+
+   if(sort.value==="price-desc"){
+    shown.sort((a,b)=>
+     Number(b.querySelector("p").textContent.replace(/\D/g,""))-
+     Number(a.querySelector("p").textContent.replace(/\D/g,""))
+    );
+   }
+
+   if(sort.value==="code-asc"){
+    shown.sort((a,b)=>a.dataset.codigo.localeCompare(b.dataset.codigo));
+   }
+
+   if(sort.value==="code-desc"){
+    shown.sort((a,b)=>b.dataset.codigo.localeCompare(a.dataset.codigo));
+   }
+
+   cards.forEach(c=>c.classList.add("is-hidden"));
+   shown.forEach(c=>{
+    c.classList.remove("is-hidden");
+    grid.appendChild(c);
+   });
+
+   section.classList.toggle("is-hidden",shown.length===0);
+   total+=shown.length;
   });
 
-  const currentPage = window.location.pathname.split("/").pop();
-  document.querySelectorAll(".link-menu").forEach(link => {
-    if (link.getAttribute("href") === currentPage) link.classList.add("activo");
-  });
+  results.textContent=total+(total===1?" producto":" productos");
+  empty.style.display=total?"none":"block";
+  favorites.classList.toggle("active",onlyFavorites);
+ }
 
-  function actualizarContadorCarrito() {
-    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
-    const totalItems = carrito.reduce((acc, item) => acc + (item.cantidad || 0), 0);
-    document.querySelectorAll("#contador-carrito, .contador-carrito").forEach(el => {
-      el.textContent = totalItems;
-      el.classList.remove("pop");
-      void el.offsetWidth;
-      el.classList.add("pop");
-    });
-  }
-  document.addEventListener("DOMContentLoaded", actualizarContadorCarrito);
+ search.addEventListener("input",render);
+ category.addEventListener("change",render);
+ sort.addEventListener("change",render);
+
+ favorites.addEventListener("click",()=>{
+  onlyFavorites=!onlyFavorites;
+  render();
+ });
+
+ clear.addEventListener("click",()=>{
+  search.value="";
+  category.value="all";
+  sort.value="default";
+  onlyFavorites=false;
+  render();
+ });
+
+ window.addEventListener("storage",render);
+ render();
+
+ const page=location.pathname.split("/").pop();
+ document.querySelectorAll(".link-menu").forEach(a=>{
+  if(a.getAttribute("href")===page)a.classList.add("activo");
+ });
+
+ const cart=JSON.parse(localStorage.getItem("carrito"))||[];
+ const count=cart.reduce((s,x)=>s+(Number(x.cantidad)||0),0);
+
+ document.querySelectorAll("#contador-carrito,.contador-carrito").forEach(el=>{
+  el.textContent=count;
+ });
+});
 </script>
 
 </body>
