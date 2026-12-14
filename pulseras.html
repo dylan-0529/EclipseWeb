@@ -1,33 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Pulseras | E C L I P S E</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style-v2.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style-v2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <script src="carrito.js" defer></script>
   <script src="tienda-v2.js" defer></script>
   <script src="drawer-carrito.js" defer></script>
 
-    <!-- Favicon básico -->
-<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-<!-- Icono para navegadores modernos -->
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <style>
+    .precio-original {
+      display: block;
+      margin: 0 14px 3px;
+      color: #999;
+      font-size: 13px;
+      line-height: 1.3;
+      text-decoration: line-through;
+    }
 
-<!-- Icono para Apple -->
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    .precio-descuento {
+      display: block;
+      margin: 0 14px 12px;
+      color: #333;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .etiqueta-agotado {
+      display: inline-block;
+      margin: 5px 14px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #eee;
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .producto.agotado img {
+      opacity: .55;
+      cursor: default;
+    }
+
+    .producto.agotado button {
+      display: none !important;
+    }
+
+    .imagen-pendiente {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f5f2;
+      color: #aaa;
+      font-family: 'Gilda Display', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+  </style>
 </head>
-<body>
+
 <body class="page-pulseras">
 
 <header>
   <h1 class="titulo">
-    <a href="index.html" style="text-decoration: none; color: inherit;">E C L I P S E</a>
+    <a href="index.html" style="text-decoration:none;color:inherit;">E C L I P S E</a>
   </h1>
+
   <nav class="menu">
     <a href="index.html" class="link-menu">Inicio</a>
     <a href="NEW.html" class="link-menu">NEW</a>
@@ -36,146 +89,332 @@
     <a href="cadenas.html" class="link-menu">Cadenas</a>
     <a href="earcuffs.html" class="link-menu">Earcuffs</a>
     <a href="pulseras.html" class="link-menu activo">Pulseras</a>
+    <a href="sets.html" class="link-menu">Sets</a>
     <a href="otros.html" class="link-menu">Otros</a>
     <a href="contacto.html" class="link-menu">Contacto</a>
     <a href="sobre-nosotras.html" class="link-menu">Sobre nosotras</a>
-    <a href="carrito.html" class="link-menu"><i class="fas fa-shopping-cart"></i></a>
+    <a href="carrito.html" class="link-menu">
+      <i class="fas fa-shopping-cart"></i>
+    </a>
   </nav>
 </header>
 
-<section class="categoria">
+<main class="categoria">
+
   <h2 class="subtitulo">Pulseras</h2>
+
   <div class="productos-grid">
 
+    <!-- =====================================
+         PULSERAS ANTIGUAS — 40% DESCUENTO
+    ====================================== -->
 
-<div class="producto">
-  <img src="CARPETA PULSERAS/Pulsera Esmeralda Silver.PNG" alt="Pulsera Esmeralda Plateada" />
-  <h3>Pulsera Esmeralda Plateada</h3>
-  <p>$25.000</p>
-  <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Esmeralda Plateada', 25000, 'CARPETA PULSERAS/Pulsera Esmeralda Silver.PNG')">Agregar al carrito</button>
-</div>
+    <!-- PUL-000 -->
+    <div class="producto">
+      <img src="CARPETA PULSERAS/Pulsera Víbora.PNG" alt="PUL-000" loading="lazy">
+      <h3>PUL-000</h3>
+      <span class="precio-original">$20.000</span>
+      <p class="precio-descuento">$12.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-000',12000,'CARPETA PULSERAS/Pulsera Víbora.PNG')">
+        Agregar al carrito
+      </button>
+    </div>
 
+    <!-- PUL-001 -->
+    <div class="producto">
+      <img src="CARPETA PULSERAS/Pulsera Esmeralda Silver.PNG" alt="PUL-001" loading="lazy">
+      <h3>PUL-001</h3>
+      <span class="precio-original">$25.000</span>
+      <p class="precio-descuento">$15.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-001',15000,'CARPETA PULSERAS/Pulsera Esmeralda Silver.PNG')">
+        Agregar al carrito
+      </button>
+    </div>
 
-<div class="producto">
-  <img src="CARPETA PULSERAS/Brazalete Destino Plateado.PNG" alt="Brazalete Destino Plateado" />
-  <h3>Brazalete Destino Plateado</h3>
-  <p>$25.000</p>
-  <button class="boton-carrito-elegante" onclick="addToCart('Brazalete Destino Plateado', 25000, 'CARPETA PULSERAS/Brazalete Destino Plateado.PNG')">Agregar al carrito</button>
-</div>
+    <!-- PUL-002 -->
+    <div class="producto">
+      <img src="CARPETA PULSERAS/Pulsera corazón.PNG" alt="PUL-002" loading="lazy">
+      <h3>PUL-002</h3>
+      <span class="precio-original">$18.000</span>
+      <p class="precio-descuento">$10.800</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-002',10800,'CARPETA PULSERAS/Pulsera corazón.PNG')">
+        Agregar al carrito
+      </button>
+    </div>
 
+    <!-- PUL-003 -->
+    <div class="producto">
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-003</h3>
+      <span class="precio-original">$20.000</span>
+      <p class="precio-descuento">$12.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-003',12000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
-<div class="producto">
-  <img src="CARPETA PULSERAS/Pulsera Víbora.PNG" alt="Pulsera Víbora" />
-  <h3>Pulsera Víbora</h3>
-  <p>$20.000</p>
-  <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Víbora', 20000, 'CARPETA PULSERAS/Pulsera Víbora.PNG')">Agregar al carrito</button>
-</div>
+    <!-- PUL-004 -->
+    <div class="producto">
+      <img src="NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 136.png" alt="PUL-004" loading="lazy">
+      <h3>PUL-004</h3>
+      <span class="precio-original">$26.000</span>
+      <p class="precio-descuento">$15.600</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-004',15600,'NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 136.png')">
+        Agregar al carrito
+      </button>
+    </div>
 
-<div class="producto">
-  <img src="CARPETA PULSERAS/Pulsera corazón.PNG" alt="Pulsera Corazón" />
-  <h3>Pulsera Corazón</h3>
-  <p>$18.000</p>
-  <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Corazón', 18000, 'CARPETA PULSERAS/Pulsera corazón.PNG')">Agregar al carrito</button>
-</div>
+    <!-- PUL-005 -->
+    <div class="producto">
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-005</h3>
+      <span class="precio-original">$25.000</span>
+      <p class="precio-descuento">$15.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-005',15000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
-<div class="producto">
-  <img src="NUEVO ECLIPSE/PULSERAS/Pulsera lazo 20,000.PNG" alt="Pulsera Lazo" />
-  <h3>Pulsera Lazo</h3>
-  <p>$20.000</p>
-  <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Lazo', 20000, 'NUEVO ECLIPSE/PULSERAS/Pulsera lazo 20,000.PNG')">Agregar al carrito</button>
-</div>
+    <!-- PUL-006 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA TRÉBOL VERDE - 25.000" alt="PUL-006" loading="lazy">
+      <h3>PUL-006</h3>
+      <span class="precio-original">$25.000</span>
+      <p class="precio-descuento">$15.000</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
 
+    <!-- PUL-007 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA TIMÓN - 25.000" alt="PUL-007" loading="lazy">
+      <h3>PUL-007</h3>
+      <span class="precio-original">$25.000</span>
+      <p class="precio-descuento">$15.000</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
+
+    <!-- PUL-008 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-008</h3>
+      <span class="precio-original">$15.000</span>
+      <p class="precio-descuento">$9.000</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
+
+    <!-- PUL-009 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-009</h3>
+      <span class="precio-original">$25.000</span>
+      <p class="precio-descuento">$15.000</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
+
+    <!-- PUL-010 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-010</h3>
+      <span class="precio-original">$22.000</span>
+      <p class="precio-descuento">$13.200</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
+
+    <!-- PUL-011 -->
+    <div class="producto">
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-011</h3>
+      <span class="precio-original">$12.000</span>
+      <p class="precio-descuento">$7.200</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-011',7200,'')">
+        Agregar al carrito
+      </button>
+    </div>
+
+    <!-- PUL-012 AGOTADO -->
+    <div class="producto agotado" data-agotado="true">
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-012</h3>
+      <span class="precio-original">$18.000</span>
+      <p class="precio-descuento">$10.800</p>
+      <span class="etiqueta-agotado">AGOTADO</span>
+    </div>
+
+    <!-- =====================================
+         PULSERAS NUEVAS — PRECIO COMPLETO
+    ====================================== -->
+
+    <!-- PUL-013 -->
     <div class="producto nuevo">
-      <img src="LO MÁS RECIENTE ECLIPSE/PULSERAS/Brazalete Circulo.PNG" alt="Brazalete Circulo" />
-      <h3>Brazalete Circulo</h3>
+      <span class="etiqueta-nuevo">NEW</span>
+      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA CEREZA - 28.000" alt="PUL-013" loading="lazy">
+      <h3>PUL-013</h3>
+      <p>$28.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-013',28000,'ECLIPSE NUEVO ENERO/Pulseras/PULSERA CEREZA - 28.000')">
+        Agregar al carrito
+      </button>
+    </div>
+
+    <!-- PUL-014 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA CRUZ - 35.000" alt="PUL-014" loading="lazy">
+      <h3>PUL-014</h3>
+      <p>$24.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-014',24000,'ECLIPSE NUEVO ENERO/Pulseras/PULSERA CRUZ - 35.000')">
+        Agregar al carrito
+      </button>
+    </div>
+
+    <!-- PUL-015 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <img src="LO MÁS RECIENTE ECLIPSE/PULSERAS/Brazalete Circulo.PNG" alt="PUL-015" loading="lazy">
+      <h3>PUL-015</h3>
       <p>$32.000</p>
-      <button class="boton-carrito-elegante" onclick="addToCart('Brazalete Circulo', 32000, 'LO MÁS RECIENTE ECLIPSE/PULSERAS/Brazalete Circulo.PNG')">Agregar al carrito</button>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-015',32000,'LO MÁS RECIENTE ECLIPSE/PULSERAS/Brazalete Circulo.PNG')">
+        Agregar al carrito
+      </button>
     </div>
 
-     <div class="producto nuevo">
-      <img src="LO MÁS RECIENTE ECLIPSE/PULSERAS/Pulsera Circones Dorada.PNG" alt="Pulsera Circones Dorada" />
-      <h3>Pulsera Circones Dorada</h3>
+    <!-- PUL-016 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <img src="LO MÁS RECIENTE ECLIPSE/PULSERAS/Pulsera Circones Dorada.PNG" alt="PUL-016" loading="lazy">
+      <h3>PUL-016</h3>
       <p>$25.000</p>
-      <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Circones Dorada', 25000, 'LO MÁS RECIENTE ECLIPSE/PULSERAS/Pulsera Circones Dorada.PNG')">Agregar al carrito</button>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-016',25000,'LO MÁS RECIENTE ECLIPSE/PULSERAS/Pulsera Circones Dorada.PNG')">
+        Agregar al carrito
+      </button>
     </div>
 
+    <!-- PUL-017 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <img src="NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 135.png" alt="PUL-017" loading="lazy">
+      <h3>PUL-017</h3>
+      <p>$22.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-017',22000,'NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 135.png')">
+        Agregar al carrito
+      </button>
+    </div>
 
+    <!-- PUL-018 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <img src="NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 136.png" alt="PUL-018" loading="lazy">
+      <h3>PUL-018</h3>
+      <p>$26.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-018',26000,'NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 136.png')">
+        Agregar al carrito
+      </button>
+    </div>
 
-        <div class="producto nuevo">
-          
-            <img src="NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 135.png" alt="Pulsera Gucci mini" />
-            <h3>Pulsera Gucci mini</h3>
-            <p>$22.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Gucci mini', 22000, 'NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 135.png')">Agregar al carrito</button>
-        </div>
+    <!-- PUL-019 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-019</h3>
+      <p>$32.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-019',32000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
-        <div class="producto nuevo">
-          
-            <img src="NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 136.png" alt="Pulsera Corazones" />
-            <h3>Pulsera Corazones</h3>
-            <p>$26.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Corazones', 26000, 'NUEVO ECLIPSE/PULSERAS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 136.png')">Agregar al carrito</button>
-        </div>
+    <!-- PUL-020 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <img src="ECLIPSE NUEVO ENERO/Pulseras/PULSERA ECLIPSE - 35.000" alt="PUL-020" loading="lazy">
+      <h3>PUL-020</h3>
+      <p>$35.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-020',35000,'ECLIPSE NUEVO ENERO/Pulseras/PULSERA ECLIPSE - 35.000')">
+        Agregar al carrito
+      </button>
+    </div>
 
-  
-        <div class="producto nuevo">
-          <span class="etiqueta-nuevo">NEW</span>
-            <img src="ECLIPSE NUEVO ENERO\Pulseras\PULSERA CEREZA - 28.000" alt="Pulsera Cereza" />
-            <h3>Pulsera Cereza</h3>
-            <p>$28.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Cereza', 28000, 'ECLIPSE NUEVO ENERO\Pulseras\PULSERA CEREZA - 28.000')">Agregar al carrito</button>
-        </div>
+    <!-- PUL-021 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-021</h3>
+      <p>$26.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-021',26000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
+    <!-- PUL-022 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-022</h3>
+      <p>$28.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-022',28000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
-        <div class="producto nuevo">
-          <span class="etiqueta-nuevo">NEW</span>
-            <img src="ECLIPSE NUEVO ENERO\Pulseras\PULSERA CRUZ - 35.000" alt="Pulsera Cruz" />
-            <h3>Pulsera Cruz</h3>
-            <p>$35.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Cruz', 35000, 'ECLIPSE NUEVO ENERO\Pulseras\PULSERA CRUZ - 35.000')">Agregar al carrito</button>
-        </div>
+    <!-- PUL-023 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-023</h3>
+      <p>$25.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-023',25000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
-        <div class="producto nuevo">
-          <span class="etiqueta-nuevo">NEW</span>
-            <img src="ECLIPSE NUEVO ENERO\Pulseras\PULSERA ECLIPSE - 35.000" alt="Pulsera Eclipse" />
-            <h3>Pulsera Eclipse</h3>
-            <p>$35.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Eclipse', 35000, 'ECLIPSE NUEVO ENERO\Pulseras\PULSERA ECLIPSE - 35.000')">Agregar al carrito</button>
-        </div>
+    <!-- PUL-024 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-024</h3>
+      <p>$25.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-024',25000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
+    <!-- PUL-025 -->
+    <div class="producto nuevo">
+      <span class="etiqueta-nuevo">NEW</span>
+      <div class="imagen-pendiente">E C L I P S E</div>
+      <h3>PUL-025</h3>
+      <p>$25.000</p>
+      <button class="boton-carrito-elegante"
+        onclick="addToCart('PUL-025',25000,'')">
+        Agregar al carrito
+      </button>
+    </div>
 
+  </div>
+</main>
 
-        <div class="producto nuevo">
-          <span class="etiqueta-nuevo">NEW</span>
-            <img src="ECLIPSE NUEVO ENERO\Pulseras\PULSERA TIMÓN - 25.000" alt="Pulsera Timón" />
-            <h3>Pulsera Timón</h3>
-            <p>$25.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Timón', 25000, 'ECLIPSE NUEVO ENERO\Pulseras\PULSERA TIMÓN - 25.000')">Agregar al carrito</button>
-        </div>
-
-        <div class="producto nuevo">
-          <span class="etiqueta-nuevo">NEW</span>
-            <img src="ECLIPSE NUEVO ENERO\Pulseras\PULSERA TRÉBOL VERDE - 25.000" alt="Pulsera Trébol Verde" />
-            <h3>Pulsera Trébol Verde</h3>
-            <p>$25.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Trébol Verde', 25000, 'ECLIPSE NUEVO ENERO\Pulseras\PULSERA TRÉBOL VERDE - 25.000')">Agregar al carrito</button>
-        </div>
-
-        <div class="producto nuevo">
-          <span class="etiqueta-nuevo">NEW</span>
-            <img src="ECLIPSE NUEVO ENERO\Pulseras\PULSERA TRÉBOL- 25.000" alt="Pulsera Trébol" />
-            <h3>Pulsera Trébol</h3>
-            <p>$25.000</p>
-            <button class="boton-carrito-elegante" onclick="addToCart('Pulsera Trébol', 25000, 'ECLIPSE NUEVO ENERO\Pulseras\PULSERA TRÉBOL- 25.000')">Agregar al carrito</button>
-        </div>
-      </div>
-
-
-
-</section>
-
-<a href="https://wa.me/573003578712" target="_blank" class="whatsapp-float">
-  <img src="img/whatsapp-icon.png" alt="WhatsApp" />
+<a href="https://wa.me/573003578712"
+   target="_blank"
+   rel="noopener"
+   class="whatsapp-float">
+  <img src="img/whatsapp-icon.png" alt="WhatsApp">
 </a>
 
 <a href="carrito.html" class="carrito-float" title="Ver carrito">
@@ -186,12 +425,15 @@
 <script>
   window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
-    header.classList.toggle("scrolled", window.scrollY > 50);
+
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    }
   });
 
   const currentPage = window.location.pathname.split("/").pop();
-  const links = document.querySelectorAll(".link-menu");
-  links.forEach(link => {
+
+  document.querySelectorAll(".link-menu").forEach(link => {
     if (link.getAttribute("href") === currentPage) {
       link.classList.add("activo");
     }
@@ -199,8 +441,15 @@
 
   function actualizarContadorCarrito() {
     const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
-    const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-    document.querySelectorAll("#contador-carrito, .contador-carrito").forEach(el => {
+
+    const totalItems = carrito.reduce(
+      (acc, item) => acc + (Number(item.cantidad) || 0),
+      0
+    );
+
+    document.querySelectorAll(
+      "#contador-carrito, .contador-carrito"
+    ).forEach(el => {
       el.textContent = totalItems;
       el.classList.remove("pop");
       void el.offsetWidth;
@@ -213,6 +462,3 @@
 
 </body>
 </html>
-
-
-
