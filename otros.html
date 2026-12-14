@@ -1,32 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Otros | E C L I P S E</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style-v2.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style-v2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+  <script src="carrito.js" defer></script>
+  <script src="tienda-v2.js" defer></script>
+  <script src="drawer-carrito.js" defer></script>
 
   <link rel="icon" href="img/favicon.ico" type="image/x-icon">
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
- 
-  <script src="carrito.js" defer></script>
-  <script src="tienda-v2.js" defer></script>
-  <script src="sets-v2.js" defer></script>
-  <script src="drawer-carrito.js" defer></script>
+  <style>
+    .precio-original {
+      display: block;
+      margin: 0 14px 3px;
+      color: #999;
+      font-size: 13px;
+      line-height: 1.3;
+      text-decoration: line-through;
+    }
+
+    .precio-descuento {
+      display: block;
+      margin: 0 14px 12px;
+      color: #333;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .etiqueta-agotado {
+      display: inline-block;
+      margin: 5px 14px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #eee;
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .imagen-pendiente {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f5f2;
+      color: #aaa;
+      font-family: 'Gilda Display', serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+  </style>
 </head>
 
 <body class="page-otros">
 
 <header>
   <h1 class="titulo">
-    <a href="index.html" style="text-decoration: none; color: inherit;">E C L I P S E</a>
+    <a href="index.html" style="text-decoration:none;color:inherit;">E C L I P S E</a>
   </h1>
 
   <nav class="menu">
@@ -37,14 +80,24 @@
     <a href="cadenas.html" class="link-menu">Cadenas</a>
     <a href="earcuffs.html" class="link-menu">Earcuffs</a>
     <a href="pulseras.html" class="link-menu">Pulseras</a>
+    <a href="sets.html" class="link-menu">Sets</a>
     <a href="otros.html" class="link-menu activo">Otros</a>
     <a href="contacto.html" class="link-menu">Contacto</a>
     <a href="sobre-nosotras.html" class="link-menu">Sobre nosotras</a>
-    <a href="carrito.html" class="link-menu"><i class="fas fa-shopping-cart"></i></a>
+    <a href="carrito.html" class="link-menu">
+      <i class="fas fa-shopping-cart"></i>
+    </a>
   </nav>
 </header>
 
 <main class="categoria">
+
+  <h2 class="subtitulo">Otros</h2>
+
+  <!-- =====================================
+       GANCHOS
+       PRODUCTOS ANTIGUOS — 40% DESCUENTO
+  ====================================== -->
 
   <section class="bloque-seccion">
     <div class="head-seccion">
@@ -52,148 +105,203 @@
     </div>
 
     <div class="productos-grid">
-      
-      <div class="producto nuevo">
-        <img src="NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 141.png" alt="Gancho Playa" />
-        <h3>Gancho Playa</h3>
-        <p>$15.000</p>
-        <button class="boton-carrito-elegante"
-          onclick="addToCart('Gancho Playa', 15000, 'NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 141.png')">
-          Agregar al carrito
-        </button>
-      </div>
 
-      <div class="producto nuevo">
-        <img src="NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 142.png" alt="Gancho Cuadrados" />
-        <h3>Gancho Cuadrados</h3>
-        <p>$15.000</p>
-        <button class="boton-carrito-elegante"
-          onclick="addToCart('Gancho Cuadrados', 15000, 'NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 142.png')">
-          Agregar al carrito
-        </button>
-      </div>
+      <!-- GANCHO-001 -->
+      <article class="producto" data-codigo="GANCHO-001">
+        <img
+          src="NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 141.png"
+          alt="GANCHO-001"
+          loading="lazy">
 
-      <div class="producto nuevo">
-        <img src="NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 143.png" alt="Gancho Plano" />
-        <h3>Gancho Plano</h3>
-        <p>$15.000</p>
-        <button class="boton-carrito-elegante"
-          onclick="addToCart('Gancho Plano', 15000, 'NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 143.png')">
+        <h3>GANCHO-001</h3>
+
+        <span class="precio-original">$15.000</span>
+        <p class="precio-descuento">$9.000</p>
+
+        <button
+          class="boton-carrito-elegante"
+          type="button"
+          onclick="addToCart('GANCHO-001',9000,'NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 141.png')">
           Agregar al carrito
         </button>
-      </div>
+      </article>
+
+      <!-- GANCHO-002 -->
+      <article class="producto" data-codigo="GANCHO-002">
+        <img
+          src="NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 142.png"
+          alt="GANCHO-002"
+          loading="lazy">
+
+        <h3>GANCHO-002</h3>
+
+        <span class="precio-original">$15.000</span>
+        <p class="precio-descuento">$9.000</p>
+
+        <button
+          class="boton-carrito-elegante"
+          type="button"
+          onclick="addToCart('GANCHO-002',9000,'NUEVO ECLIPSE/GANCHOS/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 142.png')">
+          Agregar al carrito
+        </button>
+      </article>
+
     </div>
   </section>
 
-<section class="bloque-seccion">
-  <div class="head-seccion">
-    <h3 class="subseccion">Cinturones</h3>
-  </div>
 
-  <div class="productos-grid">
-    <!-- CINTURÓN PLAYA -->
-    <div class="producto">
-        <span class="etiqueta-nuevo">NEW</span>
-      <img src="ECLIPSE NUEVO ENERO\Cinturones\CINTURÓN PLAYA - 45.000"
-           alt="Cinturón Playa" />
-      <h3>Cinturón Playa</h3>
-      <p>$45.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cinturón Playa', 45000, 'ECLIPSE NUEVO ENERO\Cinturones\CINTURÓN PLAYA - 45.000')">
-        Agregar al carrito
-      </button>
-    </div>
-
-
-
-    <div class="producto">
-        <span class="etiqueta-nuevo">NEW</span>
-      <img src="ECLIPSE NUEVO ENERO\Cinturones\Diseño sin título - 13.png"
-           alt="Cinturón Circular" />
-      <h3>Cinturón Circular</h3>
-      <p>$40.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cinturón Circular', 40000, 'ECLIPSE NUEVO ENERO\Cinturones\Diseño sin título - 13.png')">
-        Agregar al carrito
-      </button>
-    </div>
-
-    <!-- CINTURÓN SOL -->
-    <div class="producto">
-        <span class="etiqueta-nuevo">NEW</span>
-      <img src="ECLIPSE NUEVO ENERO\Cinturones\CINTURÓN SOL - 40.000"
-           alt="Cinturón Sol" />
-      <h3>Cinturón Sol</h3>
-      <p>$40.000</p>
-      <button class="boton-carrito-elegante"
-        onclick="addToCart('Cinturón Sol', 40000, 'ECLIPSE NUEVO ENERO\Cinturones\CINTURÓN SOL - 40.000')">
-        Agregar al carrito
-      </button>
-    </div>
-  </div>
-</section>
-
+  <!-- =====================================
+       CINTURONES
+       PRODUCTOS ANTIGUOS — 40% DESCUENTO
+  ====================================== -->
 
   <section class="bloque-seccion">
     <div class="head-seccion">
-      <h3 class="subseccion">Sets</h3>
+      <h3 class="subseccion">Cinturones</h3>
     </div>
 
     <div class="productos-grid">
-     
-       <div class="producto-set">
-        <div class="producto-set-imagen">
-            <img src="NUEVO ECLIPSE/SET/Posteo de Instagram Frase Motivacional Magia Minimalista Rojo - 154.png" alt="Set Aura" />
-        </div>
-        <div class="producto-set-detalles">
-            <h3>Set Aura</h3>
-            <div class="opciones-set">
-                <label>
-                    <input type="checkbox" class="item-set" value="18000" data-nombre="Set Aura (Cadena)"> Cadena ($18.000)
-                </label><br>
-                <label>
-                    <input type="checkbox" class="item-set" value="15000" data-nombre="Set Aura (Topos)"> Topos ($15.000)
-                </label><br>
-                <label>
-                    <input type="checkbox" class="item-set" value="16000" data-nombre="Set Aura (Anillo)"> Anillo ($16.000)
-                </label><br>
-                <label>
-                    <input type="checkbox" class="item-set" value="18000" data-nombre="Set Aura (Brazalete)"> Brazalete ($18.000)
-                </label><br>
-                <label>
-                    <input type="checkbox" class="item-set" value="58000" data-nombre="Set Aura (Set completo)"> Set completo ($58.000)
-                </label>
-            </div>
-            <p class="precio-set">Total: $0</p>
-            <button class="boton-carrito-elegante" onclick="addSetToCart(this)">
-                Agregar al carrito
-            </button>
-        </div>
 
- <div class="producto-set doble">
-      <div class="producto-set-imagen">
-        <span class="etiqueta-nuevo">NEW</span>
-        <img src="ECLIPSE NUEVO ENERO/Sets/SET GUCCI PLATEADO - 40.000" alt="Set Gucci Plateado" />
-      </div>
-      <div class="producto-set-detalles">
-        <h3>Set Gucci Plateado</h3>
-        <p class="precio-set fijo">$40.000</p>
-        <button class="boton-carrito-elegante"
-          onclick="addToCart('Set Gucci Plateado', 40000, 'ECLIPSE NUEVO ENERO/Sets/SET GUCCI PLATEADO - 40.000')">
+      <!-- CIN-001 -->
+      <article class="producto" data-codigo="CIN-001">
+        <img
+          src="ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN SOL - 40.000"
+          alt="CIN-001"
+          loading="lazy">
+
+        <h3>CIN-001</h3>
+
+        <span class="precio-original">$30.000</span>
+        <p class="precio-descuento">$18.000</p>
+
+        <button
+          class="boton-carrito-elegante"
+          type="button"
+          onclick="addToCart('CIN-001',18000,'ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN SOL - 40.000')">
           Agregar al carrito
         </button>
-      </div>
+      </article>
+
+      <!-- CIN-002 -->
+      <article class="producto" data-codigo="CIN-002">
+        <img
+          src="ECLIPSE NUEVO ENERO/Cinturones/Diseño sin título - 13.png"
+          alt="CIN-002"
+          loading="lazy">
+
+        <h3>CIN-002</h3>
+
+        <span class="precio-original">$40.000</span>
+        <p class="precio-descuento">$24.000</p>
+
+        <button
+          class="boton-carrito-elegante"
+          type="button"
+          onclick="addToCart('CIN-002',24000,'ECLIPSE NUEVO ENERO/Cinturones/Diseño sin título - 13.png')">
+          Agregar al carrito
+        </button>
+      </article>
+
+      <!-- CIN-003 -->
+      <article class="producto" data-codigo="CIN-003">
+        <img
+          src="ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN PLAYA - 45.000"
+          alt="CIN-003"
+          loading="lazy">
+
+        <h3>CIN-003</h3>
+
+        <span class="precio-original">$45.000</span>
+        <p class="precio-descuento">$27.000</p>
+
+        <button
+          class="boton-carrito-elegante"
+          type="button"
+          onclick="addToCart('CIN-003',27000,'ECLIPSE NUEVO ENERO/Cinturones/CINTURÓN PLAYA - 45.000')">
+          Agregar al carrito
+        </button>
+      </article>
+
     </div>
-</div>
   </section>
 
 
+  <!-- =====================================
+       MOÑA
+       PRODUCTO ANTIGUO — 40% DESCUENTO
+  ====================================== -->
+
+  <section class="bloque-seccion">
+    <div class="head-seccion">
+      <h3 class="subseccion">Accesorios</h3>
+    </div>
+
+    <div class="productos-grid">
+
+      <!-- MOÑ-001 -->
+      <article class="producto" data-codigo="MOÑ-001">
+        <div class="imagen-pendiente">E C L I P S E</div>
+
+        <h3>MOÑ-001</h3>
+
+        <span class="precio-original">$12.000</span>
+        <p class="precio-descuento">$7.200</p>
+
+        <button
+          class="boton-carrito-elegante"
+          type="button"
+          onclick="addToCart('MOÑ-001',7200,'')">
+          Agregar al carrito
+        </button>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================
+       TOBILLERA
+       PRODUCTO NUEVO — SIN DESCUENTO
+  ====================================== -->
+
+  <section class="bloque-seccion">
+    <div class="head-seccion">
+      <h3 class="subseccion">Tobilleras</h3>
+    </div>
+
+    <div class="productos-grid">
+
+      <!-- TOB-001 -->
+      <article class="producto nuevo" data-codigo="TOB-001">
+        <span class="etiqueta-nuevo">NEW</span>
+
+        <img
+          src="TOBILLERAS 2026/TOB-001.png"
+          alt="TOB-001"
+          loading="lazy">
+
+        <h3>TOB-001</h3>
+
+        <p>$20.000</p>
+
+        <button
+          class="boton-carrito-elegante"
+          type="button"
+          onclick="addToCart('TOB-001',20000,'TOBILLERAS 2026/TOB-001.png')">
+          Agregar al carrito
+        </button>
+      </article>
+
+    </div>
+  </section>
 
 </main>
 
-
-<a href="https://wa.me/573003578712" target="_blank" rel="noopener" class="whatsapp-float">
-  <img src="img/whatsapp-icon.png" alt="WhatsApp" />
+<a href="https://wa.me/573003578712"
+   target="_blank"
+   rel="noopener"
+   class="whatsapp-float">
+  <img src="img/whatsapp-icon.png" alt="WhatsApp">
 </a>
 
 <a href="carrito.html" class="carrito-float" title="Ver carrito">
@@ -202,22 +310,40 @@
 </a>
 
 <script>
- 
+  window.addEventListener("scroll", function () {
+    const header = document.querySelector("header");
+
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    }
+  });
+
   const currentPage = window.location.pathname.split("/").pop();
+
   document.querySelectorAll(".link-menu").forEach(link => {
-    if (link.getAttribute("href") === currentPage) link.classList.add("activo");
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("activo");
+    }
   });
 
   function actualizarContadorCarrito() {
     const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
-    const totalItems = carrito.reduce((acc, item) => acc + (item.cantidad || 0), 0);
-    document.querySelectorAll("#contador-carrito, .contador-carrito").forEach(el => {
+
+    const totalItems = carrito.reduce(
+      (acc, item) => acc + (Number(item.cantidad) || 0),
+      0
+    );
+
+    document.querySelectorAll(
+      "#contador-carrito, .contador-carrito"
+    ).forEach(el => {
       el.textContent = totalItems;
       el.classList.remove("pop");
       void el.offsetWidth;
       el.classList.add("pop");
     });
   }
+
   document.addEventListener("DOMContentLoaded", actualizarContadorCarrito);
 </script>
 
