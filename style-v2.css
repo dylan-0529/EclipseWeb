@@ -3188,3 +3188,187 @@ header.scrolled {
     transform: none;
   }
 }
+
+/* =========================================================
+   ECLIPSE — Christmas Edition (decoración complementaria)
+   Acentos añadidos sin sustituir estilos ni funcionalidades.
+   ========================================================= */
+:root {
+  --eclipse-xmas-pine: #173D32;
+  --eclipse-xmas-deep: #102B24;
+  --eclipse-xmas-champagne: #D6B879;
+  --eclipse-xmas-soft-gold: #E8D8AD;
+  --eclipse-xmas-wine: #7B2638;
+  --eclipse-xmas-warm-white: #FAF7F0;
+}
+
+/* Fondo apenas cálido en las páginas que comparten esta hoja. */
+body {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(232, 216, 173, 0.13), transparent 46rem);
+  background-repeat: no-repeat;
+}
+
+/* Luces pequeñas en el borde superior de la cabecera compartida. */
+header { isolation: isolate; }
+
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+header::before {
+  top: 0;
+  height: 19px;
+  z-index: 1;
+  opacity: 0.74;
+  background:
+    linear-gradient(177deg, transparent 0 43%, rgba(214, 184, 121, 0.8) 45% 48%, transparent 50%) center top / 100% 13px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 10px, transparent 10px) 4% 0 / 1px 13px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 12px, transparent 12px) 15% 0 / 1px 15px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 8px, transparent 8px) 27% 0 / 1px 11px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 13px, transparent 13px) 39% 0 / 1px 16px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 9px, transparent 9px) 51% 0 / 1px 12px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 12px, transparent 12px) 63% 0 / 1px 15px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 8px, transparent 8px) 75% 0 / 1px 11px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 13px, transparent 13px) 87% 0 / 1px 16px no-repeat,
+    linear-gradient(180deg, transparent 0 2px, rgba(214, 184, 121, 0.68) 2px 9px, transparent 9px) 97% 0 / 1px 12px no-repeat;
+}
+
+header::after {
+  top: 7px;
+  height: 9px;
+  z-index: 2;
+  background:
+    radial-gradient(circle, #E8D8AD 0 2px, rgba(232, 216, 173, 0.24) 2.4px 4px, transparent 4.5px) 4% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #7B2638 0 2px, rgba(123, 38, 56, 0.20) 2.4px 4px, transparent 4.5px) 15% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #D6B879 0 2px, rgba(214, 184, 121, 0.22) 2.4px 4px, transparent 4.5px) 27% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #173D32 0 2px, rgba(23, 61, 50, 0.20) 2.4px 4px, transparent 4.5px) 39% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #E8D8AD 0 2px, rgba(232, 216, 173, 0.24) 2.4px 4px, transparent 4.5px) 51% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #7B2638 0 2px, rgba(123, 38, 56, 0.20) 2.4px 4px, transparent 4.5px) 63% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #D6B879 0 2px, rgba(214, 184, 121, 0.22) 2.4px 4px, transparent 4.5px) 75% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #173D32 0 2px, rgba(23, 61, 50, 0.20) 2.4px 4px, transparent 4.5px) 87% 50% / 9px 9px no-repeat,
+    radial-gradient(circle, #E8D8AD 0 2px, rgba(232, 216, 173, 0.24) 2.4px 4px, transparent 4.5px) 97% 50% / 9px 9px no-repeat;
+  animation: eclipse-christmas-lights 4.8s ease-in-out infinite alternate;
+}
+
+header .titulo,
+header .menu { position: relative; z-index: 3; }
+
+.link-menu.activo {
+  background: var(--eclipse-xmas-pine);
+  border-color: rgba(214, 184, 121, 0.58);
+  color: var(--eclipse-xmas-warm-white);
+}
+
+.link-menu.activo:hover {
+  background: var(--eclipse-xmas-deep);
+  color: #fff;
+}
+
+@keyframes eclipse-christmas-lights {
+  0%, 100% { opacity: 0.78; filter: brightness(0.94); }
+  38% { opacity: 0.94; filter: brightness(1.16); }
+  72% { opacity: 0.68; filter: brightness(0.88); }
+}
+
+/* Tratamiento especial de Inicio, conservando sus textos y secciones. */
+.page-home .home-hero__content {
+  border-color: rgba(214, 184, 121, 0.3);
+  box-shadow: 0 18px 46px rgba(23, 61, 50, 0.07);
+}
+
+.eclipse-christmas-note {
+  width: fit-content;
+  margin: 0 0 14px;
+  padding: 7px 12px;
+  border: 1px solid rgba(214, 184, 121, 0.5);
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(23, 61, 50, 0.08), rgba(232, 216, 173, 0.22));
+  color: var(--eclipse-xmas-pine);
+  font: 600 10px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.eclipse-christmas-note span {
+  padding-inline: 3px;
+  color: var(--eclipse-xmas-wine);
+}
+
+.page-home .home-section__title::after {
+  content: "  ✧";
+  color: var(--eclipse-xmas-champagne);
+  font-family: serif;
+  font-size: 0.72em;
+  vertical-align: 0.12em;
+}
+
+.page-home .quick-card {
+  border-color: rgba(23, 61, 50, 0.1);
+  background-image: radial-gradient(circle at 100% 0%, rgba(232, 216, 173, 0.16), transparent 48%);
+}
+
+.page-home .quick-card::after {
+  content: "✦";
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  color: var(--eclipse-xmas-champagne);
+  font-size: 13px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.page-home .moment-slider {
+  border-color: rgba(214, 184, 121, 0.2);
+  box-shadow: inset 0 0 32px rgba(232, 216, 173, 0.08);
+}
+
+.page-home .home-final-cta {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(214, 184, 121, 0.62);
+  background:
+    radial-gradient(240px 180px at 0% 100%, rgba(214, 184, 121, 0.16), transparent 72%),
+    radial-gradient(240px 180px at 100% 0%, rgba(214, 184, 121, 0.16), transparent 72%),
+    linear-gradient(120deg, var(--eclipse-xmas-deep), var(--eclipse-xmas-pine));
+  box-shadow: 0 18px 42px rgba(16, 43, 36, 0.14);
+}
+
+.page-home .home-final-cta__inner h3,
+.page-home .home-final-cta__inner p { color: var(--eclipse-xmas-warm-white); }
+
+.page-home .home-final-cta__inner h3::before {
+  content: "✦  ";
+  color: var(--eclipse-xmas-soft-gold);
+  font-size: 0.72em;
+  vertical-align: 0.12em;
+}
+
+.page-home .home-final-cta__inner h3::after {
+  content: "  ✦";
+  color: var(--eclipse-xmas-soft-gold);
+  font-size: 0.72em;
+  vertical-align: 0.12em;
+}
+
+@media (max-width: 520px) {
+  header::before { height: 15px; }
+  header::after {
+    top: 5px;
+    transform: scale(0.82);
+    transform-origin: top center;
+  }
+  .eclipse-christmas-note {
+    margin-bottom: 11px;
+    font-size: 9px;
+    letter-spacing: 0.9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header::after { animation: none; }
+}
