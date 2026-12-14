@@ -1,346 +1,771 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | E C L I P S E</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style-v2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- Scripts principales -->
+  <script src="carrito.js" defer></script>
+  <script src="tienda-v2.js" defer></script>
+  <script src="drawer-carrito.js" defer></script>
+</head>
+
+<body class="page-home no-toolbar">
+
+<header>
+  <h1 class="titulo">
+    <a href="index.html" style="text-decoration:none;color:inherit;">E C L I P S E</a>
+  </h1>
+
+  <nav class="menu">
+    <a href="index.html" class="link-menu activo">Inicio</a>
+    <a href="NEW.html" class="link-menu">NEW</a>
+    <a href="anillos.html" class="link-menu">Anillos</a>
+    <a href="aretes.html" class="link-menu">Aretes</a>
+    <a href="cadenas.html" class="link-menu">Cadenas</a>
+    <a href="earcuffs.html" class="link-menu">Earcuffs</a>
+    <a href="pulseras.html" class="link-menu">Pulseras</a>
+    <a href="sets.html" class="link-menu">Sets</a>
+    <a href="otros.html" class="link-menu">Otros</a>
+    <a href="contacto.html" class="link-menu">Contacto</a>
+    <a href="carrito.html" class="link-menu">
+      <i class="fas fa-shopping-cart"></i>
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="home-hero">
+
+  <div class="home-hero__media">
+
+    <div class="carousel-container home-carousel">
+
+      <div class="carousel-slide fade">
+        <img src="img/3.png" alt="ECLIPSE - Banner 2">
+      </div>
+
+      <div class="carousel-slide fade">
+        <img src="img/4.png" alt="ECLIPSE - Banner 3">
+      </div>
+
+      <div class="carousel-dots">
+        <span class="dot" role="button" aria-label="Slide 1" tabindex="0"></span>
+        <span class="dot" role="button" aria-label="Slide 2" tabindex="0"></span>
+      </div>
+
+    </div>
+
+    <div class="home-hero__overlay"></div>
+    <div class="home-hero__eclipse"></div>
+
+  </div>
+
+  <div class="home-hero__content">
+
+    <p class="home-hero__kicker">
+      • Elegancia sutil • Detalles que brillan •
+    </p>
+
+    <h2 class="home-hero__title">
+      Accesorios que se sienten como tú.
+    </h2>
+
+    <p class="home-hero__text">
+      Piezas sobrias, delicadas y auténticas — pensadas para elevar tu look sin esfuerzo.
+    </p>
+
+    <p class="home-hero__text">
+      Todas nuestras prendas son hechas en
+      <strong class="resaltado">RODIO</strong>.
+    </p>
+
+    <div class="home-hero__cta">
+      <a class="btn-home btn-home--primary" href="NEW.html">
+        Ver colección NEW
+      </a>
+
+      <a class="btn-home btn-home--ghost" href="contacto.html">
+        Pedidos por WhatsApp
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<main class="home-wrap">
+
+  <!-- EXPLORAR CATEGORÍAS -->
+  <section class="home-section">
+
+    <div class="home-section__head">
+      <h3 class="home-section__title">Explora por categoría</h3>
+      <p class="home-section__sub">Encuentra tu vibe en segundos.</p>
+    </div>
+
+    <div class="quick-links">
+
+      <a class="quick-card" href="NEW.html">
+        <div class="quick-card__top">
+          <span class="quick-chip">NEW</span>
+          <i class="fa-regular fa-star"></i>
+        </div>
+        <h4>Lo más nuevo</h4>
+        <p>Lo último en tendencia, curado por ECLIPSE.</p>
+      </a>
+
+      <a class="quick-card" href="aretes.html">
+        <div class="quick-card__top">
+          <span class="quick-chip">Aretes</span>
+          <i class="fa-regular fa-heart"></i>
+        </div>
+        <h4>Aretes</h4>
+        <p>Minimal, statement y combos preciosos.</p>
+      </a>
+
+      <a class="quick-card" href="cadenas.html">
+        <div class="quick-card__top">
+          <span class="quick-chip">Cadenas</span>
+          <i class="fa-solid fa-link"></i>
+        </div>
+        <h4>Cadenas</h4>
+        <p>Capas, colgantes y detalles finos.</p>
+      </a>
+
+      <a class="quick-card" href="pulseras.html">
+        <div class="quick-card__top">
+          <span class="quick-chip">Pulseras</span>
+          <i class="fa-regular fa-circle"></i>
+        </div>
+        <h4>Pulseras</h4>
+        <p>Toque elegante para todos los días.</p>
+      </a>
+
+      <a class="quick-card" href="sets.html">
+        <div class="quick-card__top">
+          <span class="quick-chip">Sets</span>
+          <i class="fa-solid fa-gem"></i>
+        </div>
+        <h4>Sets</h4>
+        <p>Combinaciones especiales para completar tu estilo.</p>
+      </a>
+
+      <a class="quick-card" href="earcuffs.html">
+        <div class="quick-card__top">
+          <span class="quick-chip">Earcuffs</span>
+          <i class="fa-solid fa-circle-notch"></i>
+        </div>
+        <h4>Earcuffs</h4>
+        <p>Detalles que transforman cualquier look.</p>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROMOCIÓN -->
+  <section class="home-section">
+
+    <div class="promo-split promo-split--big">
+
+      <div class="promo-split__img promo-zoom">
+
+        <img
+          class="zoomable"
+          src="img/MODO DESCUENTO.png.png"
+          alt="Modo descuento ECLIPSE"
+          data-zoom-src="img/MODO DESCUENTO.png.png"
+        >
+
+        <button class="zoom-btn" type="button" data-zoom-btn>
+          <i class="fa-solid fa-magnifying-glass-plus"></i>
+          Ver en grande
+        </button>
+
+      </div>
+
+      <div class="promo-split__content">
+
+        <h3 class="home-section__title">Modo descuento</h3>
+
+        <p class="home-section__sub">
+          Aprovecha los drops y arma tu set ideal. Si quieres un pedido personalizado, te lo armamos por WhatsApp.
+        </p>
+
+        <div class="promo-actions">
+          <a class="btn-home btn-home--primary" href="NEW.html">
+            Comprar ahora
+          </a>
+
+          <a
+            class="btn-home btn-home--ghost"
+            target="_blank"
+            rel="noopener"
+            href="https://wa.me/573003578712"
+          >
+            Hablar por WhatsApp
+          </a>
+        </div>
+
+        <div class="mini-benefits">
+          <div class="mini-benefit">
+            <i class="fa-solid fa-shield-heart"></i>
+            <span>Compra segura</span>
+          </div>
+
+          <div class="mini-benefit">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Carrito + WhatsApp</span>
+          </div>
+        </div>
+
+        <p class="fineprint-home">
+          Tip: Toca “Ver en grande” para leer todo perfecto.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FAVORITOS DEL MOMENTO -->
+  <section class="home-section">
+
+    <div class="home-section__head">
+      <h3 class="home-section__title">Favoritos del momento</h3>
+      <p class="home-section__sub">
+        Descubre algunas de nuestras piezas disponibles.
+      </p>
+    </div>
+
+    <div class="moment-slider" id="momentSlider">
+
+      <div class="moment-track" id="momentTrack">
+        <p class="home-section__sub">Cargando productos...</p>
+      </div>
+
+      <button
+        class="moment-nav moment-nav--prev"
+        type="button"
+        aria-label="Anterior"
+        id="momentPrev"
+      >
+        ❮
+      </button>
+
+      <button
+        class="moment-nav moment-nav--next"
+        type="button"
+        aria-label="Siguiente"
+        id="momentNext"
+      >
+        ❯
+      </button>
+
+      <div class="moment-dots" id="momentDots"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA FINAL -->
+  <section class="home-final-cta">
+
+    <div class="home-final-cta__inner">
+
+      <h3>¿Te armamos el set perfecto?</h3>
+
+      <p>
+        Escríbenos por WhatsApp y te recomendamos combinaciones según tu estilo.
+      </p>
+
+      <a
+        class="btn-home btn-home--primary"
+        target="_blank"
+        rel="noopener"
+        href="https://wa.me/573003578712"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+        Hablar ahora
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- WHATSAPP -->
+<a
+  href="https://wa.me/573003578712"
+  target="_blank"
+  rel="noopener"
+  class="whatsapp-float"
+>
+  <img src="img/whatsapp-icon.png" alt="WhatsApp">
+</a>
+
+
+<!-- CARRITO FLOTANTE -->
+<a href="carrito.html" class="carrito-float" title="Ver carrito">
+  <i class="fas fa-shopping-cart"></i>
+  <span id="contador-carrito">0</span>
+</a>
+
+
+<!-- MODAL ZOOM -->
+<div class="zoom-modal" id="zoomModal" aria-hidden="true">
+
+  <div class="zoom-modal__overlay" data-zoom-close></div>
+
+  <div class="zoom-modal__panel" role="dialog" aria-modal="true">
+
+    <button
+      class="zoom-modal__close"
+      type="button"
+      data-zoom-close
+      aria-label="Cerrar"
+    >
+      ×
+    </button>
+
+    <img id="zoomModalImg" src="" alt="Vista ampliada">
+
+  </div>
+
+</div>
+
+
 <script>
-  /* ===========================
-     MENU + HEADER SCROLL
-  ============================ */
 
-  const currentPage = window.location.pathname.split("/").pop();
+/* =====================================
+   MENÚ Y HEADER
+===================================== */
 
-  document.querySelectorAll(".link-menu").forEach(link => {
-    if (
-      link.getAttribute("href") === currentPage ||
-      (currentPage === "" && link.getAttribute("href") === "index.html")
-    ) {
-      link.classList.add("activo");
-    }
+const currentPage = window.location.pathname.split("/").pop();
+
+document.querySelectorAll(".link-menu").forEach(link => {
+  if (
+    link.getAttribute("href") === currentPage ||
+    (currentPage === "" && link.getAttribute("href") === "index.html")
+  ) {
+    link.classList.add("activo");
+  }
+});
+
+window.addEventListener("scroll", function () {
+  const header = document.querySelector("header");
+
+  if (header) {
+    header.classList.toggle("scrolled", window.scrollY > 50);
+  }
+});
+
+
+/* =====================================
+   CARRUSEL PRINCIPAL
+===================================== */
+
+let slideIndex = 0;
+
+const slides = Array.from(
+  document.querySelectorAll(".home-carousel .carousel-slide")
+);
+
+const dots = Array.from(
+  document.querySelectorAll(".home-carousel .dot")
+);
+
+function showSlide(index) {
+  if (!slides.length) return;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("is-active", i === index);
   });
-
-  window.addEventListener("scroll", function () {
-    const header = document.querySelector("header");
-
-    if (header) {
-      header.classList.toggle("scrolled", window.scrollY > 50);
-    }
-  });
-
-
-  /* ===========================
-     CARRUSEL PRINCIPAL
-  ============================ */
-
-  let slideIndex = 0;
-
-  const slides = Array.from(
-    document.querySelectorAll(".home-carousel .carousel-slide")
-  );
-
-  const dots = Array.from(
-    document.querySelectorAll(".home-carousel .dot")
-  );
-
-  function showSlide(index) {
-    if (!slides.length) return;
-
-    slides.forEach((slide, i) => {
-      slide.classList.toggle("is-active", i === index);
-    });
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === index);
-    });
-  }
-
-  function nextSlide() {
-    if (!slides.length) return;
-
-    slideIndex = (slideIndex + 1) % slides.length;
-    showSlide(slideIndex);
-  }
-
-  function prevSlide() {
-    if (!slides.length) return;
-
-    slideIndex = (slideIndex - 1 + slides.length) % slides.length;
-    showSlide(slideIndex);
-  }
 
   dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => {
-      slideIndex = i;
-      showSlide(slideIndex);
-    });
+    dot.classList.toggle("active", i === index);
   });
+}
 
+function nextSlide() {
+  if (slides.length <= 1) return;
+
+  slideIndex = (slideIndex + 1) % slides.length;
   showSlide(slideIndex);
+}
 
-  if (slides.length > 1) {
-    setInterval(nextSlide, 3500);
-  }
+function prevSlide() {
+  if (slides.length <= 1) return;
 
+  slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+  showSlide(slideIndex);
+}
 
-  /* ===========================
-     CONTADOR CARRITO
-  ============================ */
+dots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    slideIndex = index;
+    showSlide(slideIndex);
+  });
 
-  function actualizarContadorCarrito() {
-    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
-
-    const totalItems = carrito.reduce(
-      (acc, item) => acc + (Number(item.cantidad) || 0),
-      0
-    );
-
-    document.querySelectorAll(
-      "#contador-carrito, .contador-carrito"
-    ).forEach(el => {
-      el.textContent = totalItems;
-      el.classList.remove("pop");
-      void el.offsetWidth;
-      el.classList.add("pop");
-    });
-  }
-
-  document.addEventListener("DOMContentLoaded", actualizarContadorCarrito);
-
-
-  /* ===========================
-     ZOOM MODAL
-  ============================ */
-
-  const zoomModal = document.getElementById("zoomModal");
-  const zoomModalImg = document.getElementById("zoomModalImg");
-
-  function openZoom(src) {
-    if (!src || !zoomModal || !zoomModalImg) return;
-
-    zoomModalImg.src = src;
-    zoomModal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("no-scroll");
-  }
-
-  function closeZoom() {
-    if (!zoomModal || !zoomModalImg) return;
-
-    zoomModal.setAttribute("aria-hidden", "true");
-    zoomModalImg.src = "";
-    document.body.classList.remove("no-scroll");
-  }
-
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-zoom-btn]");
-    const img = e.target.closest(".zoomable");
-
-    if (btn) {
-      const wrap = btn.closest(".promo-zoom");
-      const im = wrap ? wrap.querySelector(".zoomable") : null;
-
-      const src =
-        im?.getAttribute("data-zoom-src") ||
-        im?.getAttribute("src");
-
-      openZoom(src);
+  dot.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      slideIndex = index;
+      showSlide(slideIndex);
     }
+  });
+});
 
-    if (img) {
-      const src =
-        img.getAttribute("data-zoom-src") ||
-        img.getAttribute("src");
+showSlide(slideIndex);
 
-      openZoom(src);
-    }
+if (slides.length > 1) {
+  setInterval(nextSlide, 3500);
+}
 
-    if (e.target.closest("[data-zoom-close]")) {
-      closeZoom();
+
+/* =====================================
+   CONTADOR DEL CARRITO
+===================================== */
+
+function actualizarContadorCarrito() {
+  let carrito = [];
+
+  try {
+    carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  } catch (error) {
+    carrito = [];
+  }
+
+  const totalItems = carrito.reduce(
+    (acc, item) => acc + (Number(item.cantidad) || 0),
+    0
+  );
+
+  document.querySelectorAll(
+    "#contador-carrito, .contador-carrito"
+  ).forEach(element => {
+    element.textContent = totalItems;
+    element.classList.remove("pop");
+    void element.offsetWidth;
+    element.classList.add("pop");
+  });
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  actualizarContadorCarrito
+);
+
+
+/* =====================================
+   MODAL ZOOM
+===================================== */
+
+const zoomModal = document.getElementById("zoomModal");
+const zoomModalImg = document.getElementById("zoomModalImg");
+
+function openZoom(src) {
+  if (!src || !zoomModal || !zoomModalImg) return;
+
+  zoomModalImg.src = src;
+  zoomModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("no-scroll");
+}
+
+function closeZoom() {
+  if (!zoomModal || !zoomModalImg) return;
+
+  zoomModal.setAttribute("aria-hidden", "true");
+  zoomModalImg.src = "";
+  document.body.classList.remove("no-scroll");
+}
+
+document.addEventListener("click", event => {
+
+  const button = event.target.closest("[data-zoom-btn]");
+  const image = event.target.closest(".zoomable");
+
+  if (button) {
+    const wrapper = button.closest(".promo-zoom");
+    const img = wrapper
+      ? wrapper.querySelector(".zoomable")
+      : null;
+
+    const src =
+      img?.getAttribute("data-zoom-src") ||
+      img?.getAttribute("src");
+
+    openZoom(src);
+  }
+
+  if (image) {
+    const src =
+      image.getAttribute("data-zoom-src") ||
+      image.getAttribute("src");
+
+    openZoom(src);
+  }
+
+  if (event.target.closest("[data-zoom-close]")) {
+    closeZoom();
+  }
+
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeZoom();
+  }
+});
+
+
+/* =====================================
+   FAVORITOS DEL MOMENTO
+   CATÁLOGO GLOBAL
+===================================== */
+
+/*
+  Se consultan las páginas actuales.
+  No se incluye playa.html porque no existe.
+  Se incluyen sets.html y otros.html.
+*/
+
+const PAGES = [
+  "NEW.html",
+  "anillos.html",
+  "aretes.html",
+  "cadenas.html",
+  "earcuffs.html",
+  "pulseras.html",
+  "sets.html",
+  "otros.html"
+];
+
+
+/* =====================================
+   FUNCIONES AUXILIARES
+===================================== */
+
+function uniqueByName(products) {
+  const map = new Map();
+
+  products.forEach(product => {
+    if (
+      product &&
+      product.nombre &&
+      !map.has(product.nombre)
+    ) {
+      map.set(product.nombre, product);
     }
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeZoom();
-  });
+  return Array.from(map.values());
+}
 
+function shuffle(array) {
+  const result = array.slice();
 
-  /* ===========================
-     FAVORITOS DEL MOMENTO
-     CATÁLOGO GLOBAL ACTUALIZADO
-  ============================ */
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
 
-  const PAGES = [
-    "NEW.html",
-    "anillos.html",
-    "aretes.html",
-    "cadenas.html",
-    "earcuffs.html",
-    "pulseras.html",
-    "sets.html",
-    "otros.html"
-  ];
-
-  function uniqueByName(products) {
-    const map = new Map();
-
-    products.forEach(product => {
-      if (
-        product &&
-        product.nombre &&
-        product.imagen &&
-        !map.has(product.nombre)
-      ) {
-        map.set(product.nombre, product);
-      }
-    });
-
-    return Array.from(map.values());
+    [result[i], result[j]] = [
+      result[j],
+      result[i]
+    ];
   }
 
-  function shuffle(array) {
-    const result = array.slice();
+  return result;
+}
 
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+function pickN(array, amount) {
+  return shuffle(array).slice(0, amount);
+}
 
-      [result[i], result[j]] = [result[j], result[i]];
+function parsePrice(value) {
+  return parseInt(
+    String(value || "").replace(/\D/g, ""),
+    10
+  ) || 0;
+}
+
+function extractPriceFromOnclick(onclickStr) {
+  if (!onclickStr) return 0;
+
+  const match = onclickStr.match(
+    /addToCart\s*\(\s*['"`][\s\S]*?['"`]\s*,\s*(\d+)\s*,/
+  );
+
+  return match ? parseInt(match[1], 10) : 0;
+}
+
+
+/* =====================================
+   LEER PRODUCTOS DE CADA PÁGINA
+===================================== */
+
+function parseProductsFromDoc(doc) {
+
+  const cards = Array.from(
+    doc.querySelectorAll(".producto")
+  );
+
+  return cards.map(card => {
+
+    // Excluir productos agotados.
+    if (
+      card.classList.contains("agotado") ||
+      card.dataset.agotado === "true" ||
+      card.textContent.toUpperCase().includes("AGOTADO")
+    ) {
+      return null;
     }
 
-    return result;
-  }
+    const img = card.querySelector("img");
+    const h3 = card.querySelector("h3");
 
-  function pickN(array, amount) {
-    return shuffle(array).slice(0, amount);
-  }
+    if (!img || !h3) return null;
 
-  function parsePrice(text) {
-    return parseInt(
-      String(text || "").replace(/\D/g, ""),
-      10
-    ) || 0;
-  }
+    const nombre = h3.textContent.trim();
+    const imagen = img.getAttribute("src") || "";
 
-  function extractPriceFromOnclick(onclickStr) {
-    if (!onclickStr) return 0;
+    // Excluir tarjetas sin imagen real.
+    if (
+      !imagen ||
+      imagen.startsWith("data:") ||
+      imagen.includes("undefined") ||
+      card.querySelector(".imagen-pendiente")
+    ) {
+      return null;
+    }
 
-    const match = onclickStr.match(
-      /addToCart\s*\(\s*['"`][\s\S]*?['"`]\s*,\s*(\d+)\s*,/
+    // Precio final con descuento.
+    let precio = parsePrice(
+      card.querySelector(".precio-descuento")?.textContent
     );
 
-    return match ? parseInt(match[1], 10) : 0;
-  }
-
-  function parseProductsFromDoc(doc) {
-    const cards = Array.from(
-      doc.querySelectorAll(".producto")
-    );
-
-    return cards.map(card => {
-      // No mostrar agotados.
-      if (
-        card.classList.contains("agotado") ||
-        card.dataset.agotado === "true" ||
-        card.textContent.toUpperCase().includes("AGOTADO")
-      ) {
-        return null;
-      }
-
-      const img = card.querySelector("img");
-      const h3 = card.querySelector("h3");
-
-      if (!img || !h3) return null;
-
-      const nombre = h3.textContent.trim();
-      const imagen = img.getAttribute("src") || "";
-
-      // No mostrar tarjetas con imágenes provisionales.
-      if (
-        !imagen ||
-        imagen.startsWith("data:") ||
-        imagen.includes("undefined") ||
-        card.querySelector(".imagen-pendiente")
-      ) {
-        return null;
-      }
-
-      // No mostrar imágenes que no carguen.
-      if (img.complete && img.naturalWidth === 0) {
-        return null;
-      }
-
-      // Primero tomar el precio final con descuento.
-      let precio = parsePrice(
-        card.querySelector(".precio-descuento")?.textContent
+    // Precio final alternativo.
+    if (!precio) {
+      precio = parsePrice(
+        card.querySelector(".precio-final")?.textContent
       );
+    }
 
-      // Productos sin descuento.
-      if (!precio) {
-        precio = parsePrice(
-          card.querySelector(".precio-final")?.textContent
-        );
-      }
+    // Precio normal.
+    if (!precio) {
+      precio = parsePrice(
+        card.querySelector("p")?.textContent
+      );
+    }
 
-      // Productos con precio normal.
-      if (!precio) {
-        precio = parsePrice(
-          card.querySelector("p")?.textContent
-        );
-      }
+    // Precio desde el botón del carrito.
+    if (!precio) {
+      const button = Array.from(
+        card.querySelectorAll("button[onclick]")
+      ).find(button => {
+        return (
+          button.getAttribute("onclick") || ""
+        ).includes("addToCart(");
+      });
 
-      // Último recurso: extraer el precio del botón.
-      if (!precio) {
-        const button = card.querySelector("button[onclick]");
-
+      if (button) {
         precio = extractPriceFromOnclick(
-          button?.getAttribute("onclick") || ""
+          button.getAttribute("onclick")
         );
       }
+    }
 
-      if (!nombre || !precio) return null;
+    if (!nombre || !precio) return null;
 
-      return {
-        nombre,
-        precio,
-        imagen
-      };
-    }).filter(Boolean);
-  }
+    return {
+      nombre,
+      precio,
+      imagen
+    };
+
+  }).filter(Boolean);
+}
 
 
-  /* ===========================
-     CARGAR CATÁLOGO
-     - Cada página se carga por separado.
-     - Una página con error no bloquea las demás.
-     - Actualiza la caché en cada visita.
-  ============================ */
+/* =====================================
+   CONSTRUIR CATÁLOGO GLOBAL
+===================================== */
 
-  async function buildGlobalCatalog() {
-    const results = await Promise.all(
-      PAGES.map(async url => {
-        try {
-          const response = await fetch(url, {
-            cache: "no-store"
-          });
+async function buildGlobalCatalog() {
 
-          if (!response.ok) {
-            console.warn("No se pudo cargar:", url);
-            return [];
-          }
+  /*
+    Se consulta cada página individualmente.
+    Si una página falla, las demás siguen cargando.
+  */
 
-          const html = await response.text();
+  const results = await Promise.all(
+    PAGES.map(async url => {
 
-          const doc = new DOMParser().parseFromString(
-            html,
-            "text/html"
-          );
+      try {
 
-          return parseProductsFromDoc(doc);
+        const response = await fetch(url, {
+          cache: "no-store"
+        });
 
-        } catch (error) {
-          console.warn("Error cargando categoría:", url, error);
+        if (!response.ok) {
+          console.warn("No se pudo cargar:", url);
           return [];
         }
-      })
-    );
 
-    const catalog = uniqueByName(results.flat());
+        const html = await response.text();
 
-    // Actualizar catálogo y versión de caché.
+        const doc = new DOMParser().parseFromString(
+          html,
+          "text/html"
+        );
+
+        return parseProductsFromDoc(doc);
+
+      } catch (error) {
+
+        console.warn(
+          "Error cargando categoría:",
+          url,
+          error
+        );
+
+        return [];
+
+      }
+
+    })
+  );
+
+  const catalog = uniqueByName(
+    results.flat()
+  );
+
+  /*
+    Actualizar siempre la caché.
+    Así no se conservan productos antiguos
+    después de modificar las categorías.
+  */
+
+  try {
+
     localStorage.setItem(
       "eclipse_catalog",
       JSON.stringify(catalog)
@@ -351,220 +776,280 @@
       new Date().toISOString()
     );
 
-    return catalog;
+  } catch (error) {
+    console.warn("No se pudo guardar el catálogo:", error);
   }
 
-
-  /* ===========================
-     FORMATO DE PRECIO
-  ============================ */
-
-  function moneyCOP(value) {
-    return "$" + Number(value || 0).toLocaleString("es-CO");
-  }
+  return catalog;
+}
 
 
-  /* ===========================
-     RENDERIZAR PRODUCTOS
-  ============================ */
+/* =====================================
+   FORMATO DE PRECIOS
+===================================== */
 
-  function renderMomentSlide(products) {
-    const track = document.getElementById("momentTrack");
+function moneyCOP(value) {
+  return "$" + Number(value || 0).toLocaleString("es-CO");
+}
 
-    if (!track) return;
 
-    track.innerHTML = "";
+/* =====================================
+   RENDERIZAR PRODUCTOS
+===================================== */
 
-    products.forEach(product => {
-      const card = document.createElement("div");
-      card.className = "moment-card";
+function renderMomentSlide(products) {
 
-      const imageWrapper = document.createElement("div");
-      imageWrapper.className = "moment-card__img";
+  const track = document.getElementById("momentTrack");
 
-      const image = document.createElement("img");
-      image.src = product.imagen;
-      image.alt = product.nombre;
-      image.loading = "lazy";
+  if (!track) return;
 
-      image.onerror = () => {
-        card.remove();
-      };
+  track.innerHTML = "";
 
-      imageWrapper.appendChild(image);
+  products.forEach(product => {
 
-      const info = document.createElement("div");
-      info.className = "moment-card__info";
+    const card = document.createElement("div");
+    card.className = "moment-card";
 
-      const title = document.createElement("h4");
-      title.textContent = product.nombre;
+    const imageWrapper = document.createElement("div");
+    imageWrapper.className = "moment-card__img";
 
-      const price = document.createElement("div");
-      price.className = "moment-card__price";
-      price.textContent = moneyCOP(product.precio);
+    const image = document.createElement("img");
+    image.src = product.imagen;
+    image.alt = product.nombre;
+    image.loading = "lazy";
 
-      const button = document.createElement("button");
-      button.className = "btn-home btn-home--primary moment-add";
-      button.type = "button";
-      button.textContent = "Agregar";
-
-      button.addEventListener("click", () => {
-        if (typeof addToCart === "function") {
-          addToCart(
-            product.nombre,
-            product.precio,
-            product.imagen
-          );
-        }
-      });
-
-      info.appendChild(title);
-      info.appendChild(price);
-      info.appendChild(button);
-
-      card.appendChild(imageWrapper);
-      card.appendChild(info);
-
-      track.appendChild(card);
+    image.addEventListener("error", () => {
+      card.remove();
     });
-  }
 
+    imageWrapper.appendChild(image);
 
-  /* ===========================
-     DOTS DEL SLIDER
-  ============================ */
+    const info = document.createElement("div");
+    info.className = "moment-card__info";
 
-  function renderDots(count, activeIndex = 0) {
-    const dots = document.getElementById("momentDots");
+    const title = document.createElement("h4");
+    title.textContent = product.nombre;
 
-    if (!dots) return;
+    const price = document.createElement("div");
+    price.className = "moment-card__price";
+    price.textContent = moneyCOP(product.precio);
 
-    dots.innerHTML = "";
+    const button = document.createElement("button");
+    button.className = "btn-home btn-home--primary moment-add";
+    button.type = "button";
+    button.textContent = "Agregar";
 
-    for (let i = 0; i < count; i++) {
-      const button = document.createElement("button");
+    button.addEventListener("click", () => {
 
-      button.className =
-        "moment-dot" + (i === activeIndex ? " active" : "");
+      if (typeof addToCart === "function") {
 
-      button.type = "button";
-      button.dataset.dot = i;
-      button.setAttribute("aria-label", "Slide " + (i + 1));
+        addToCart(
+          product.nombre,
+          product.precio,
+          product.imagen
+        );
 
-      dots.appendChild(button);
-    }
-  }
-
-
-  /* ===========================
-     INICIAR FAVORITOS
-  ============================ */
-
-  async function initMomentSlider() {
-    const slider = document.getElementById("momentSlider");
-
-    if (!slider) return;
-
-    const track = document.getElementById("momentTrack");
-
-    if (track) {
-      track.innerHTML =
-        '<p class="home-section__sub">Cargando nuestros favoritos...</p>';
-    }
-
-    const catalog = await buildGlobalCatalog();
-
-    if (!catalog.length) {
-      if (track) {
-        track.innerHTML =
-          '<p class="home-section__sub">Pronto encontrarás aquí nuestros favoritos.</p>';
+      } else {
+        console.error("No se encontró la función addToCart.");
       }
 
-      return;
-    }
+    });
 
-    // Mostrar hasta 12 productos diferentes.
-    const selectedProducts = pickN(
-      catalog,
-      Math.min(12, catalog.length)
+    info.appendChild(title);
+    info.appendChild(price);
+    info.appendChild(button);
+
+    card.appendChild(imageWrapper);
+    card.appendChild(info);
+
+    track.appendChild(card);
+
+  });
+
+}
+
+
+/* =====================================
+   INDICADORES DEL SLIDER
+===================================== */
+
+function renderDots(count, activeIndex = 0) {
+
+  const dotsContainer = document.getElementById("momentDots");
+
+  if (!dotsContainer) return;
+
+  dotsContainer.innerHTML = "";
+
+  for (let i = 0; i < count; i++) {
+
+    const button = document.createElement("button");
+
+    button.className =
+      "moment-dot" +
+      (i === activeIndex ? " active" : "");
+
+    button.type = "button";
+    button.dataset.dot = i;
+
+    button.setAttribute(
+      "aria-label",
+      "Slide " + (i + 1)
     );
 
-    // Cuatro productos por diapositiva.
-    const slides = [];
+    dotsContainer.appendChild(button);
 
-    for (let i = 0; i < selectedProducts.length; i += 4) {
-      slides.push(selectedProducts.slice(i, i + 4));
-    }
-
-    let idx = 0;
-
-    renderMomentSlide(slides[idx]);
-    renderDots(slides.length, idx);
-
-    if (slides.length <= 1) {
-      document.getElementById("momentPrev")?.classList.add("hidden");
-      document.getElementById("momentNext")?.classList.add("hidden");
-      return;
-    }
-
-    const prevButton = document.getElementById("momentPrev");
-    const nextButton = document.getElementById("momentNext");
-    const dotsContainer = document.getElementById("momentDots");
-
-    function changeSlide(newIndex) {
-      slider.classList.add("is-swapping");
-
-      setTimeout(() => {
-        idx = (newIndex + slides.length) % slides.length;
-
-        renderMomentSlide(slides[idx]);
-        renderDots(slides.length, idx);
-
-        slider.classList.remove("is-swapping");
-      }, 220);
-    }
-
-    function doNext() {
-      changeSlide(idx + 1);
-    }
-
-    function doPrev() {
-      changeSlide(idx - 1);
-    }
-
-    let interval = setInterval(doNext, 4000);
-
-    function restartInterval() {
-      clearInterval(interval);
-      interval = setInterval(doNext, 4000);
-    }
-
-    nextButton?.addEventListener("click", () => {
-      doNext();
-      restartInterval();
-    });
-
-    prevButton?.addEventListener("click", () => {
-      doPrev();
-      restartInterval();
-    });
-
-    dotsContainer?.addEventListener("click", e => {
-      const button = e.target.closest("[data-dot]");
-
-      if (!button) return;
-
-      const newIndex = parseInt(button.dataset.dot, 10);
-
-      if (!Number.isFinite(newIndex)) return;
-
-      changeSlide(newIndex);
-      restartInterval();
-    });
   }
 
-  document.addEventListener(
-    "DOMContentLoaded",
-    initMomentSlider
+}
+
+
+/* =====================================
+   INICIAR FAVORITOS DEL MOMENTO
+===================================== */
+
+async function initMomentSlider() {
+
+  const slider = document.getElementById("momentSlider");
+  const track = document.getElementById("momentTrack");
+
+  if (!slider || !track) return;
+
+  track.innerHTML =
+    '<p class="home-section__sub">Cargando productos...</p>';
+
+  const catalog = await buildGlobalCatalog();
+
+  if (!catalog.length) {
+
+    track.innerHTML =
+      '<p class="home-section__sub">Pronto encontrarás aquí nuestros favoritos.</p>';
+
+    return;
+  }
+
+  /*
+    Seleccionar hasta 12 productos diferentes.
+    Cuatro productos por diapositiva.
+  */
+
+  const selectedProducts = pickN(
+    catalog,
+    Math.min(12, catalog.length)
   );
+
+  const productSlides = [];
+
+  for (
+    let i = 0;
+    i < selectedProducts.length;
+    i += 4
+  ) {
+    productSlides.push(
+      selectedProducts.slice(i, i + 4)
+    );
+  }
+
+  let index = 0;
+
+  renderMomentSlide(productSlides[index]);
+  renderDots(productSlides.length, index);
+
+  const previousButton = document.getElementById("momentPrev");
+  const nextButton = document.getElementById("momentNext");
+  const dotsContainer = document.getElementById("momentDots");
+
+  // Si solo hay una diapositiva, ocultar controles.
+  if (productSlides.length <= 1) {
+
+    if (previousButton) previousButton.style.display = "none";
+    if (nextButton) nextButton.style.display = "none";
+
+    return;
+  }
+
+  if (previousButton) previousButton.style.display = "";
+  if (nextButton) nextButton.style.display = "";
+
+  function changeSlide(newIndex) {
+
+    slider.classList.add("is-swapping");
+
+    setTimeout(() => {
+
+      index =
+        (newIndex + productSlides.length) %
+        productSlides.length;
+
+      renderMomentSlide(productSlides[index]);
+      renderDots(productSlides.length, index);
+
+      slider.classList.remove("is-swapping");
+
+    }, 220);
+
+  }
+
+  function next() {
+    changeSlide(index + 1);
+  }
+
+  function previous() {
+    changeSlide(index - 1);
+  }
+
+  // Cambio automático.
+  let interval = setInterval(next, 4000);
+
+  function restartInterval() {
+    clearInterval(interval);
+    interval = setInterval(next, 4000);
+  }
+
+  // Botón siguiente.
+  nextButton?.addEventListener("click", () => {
+    next();
+    restartInterval();
+  });
+
+  // Botón anterior.
+  previousButton?.addEventListener("click", () => {
+    previous();
+    restartInterval();
+  });
+
+  // Navegación mediante puntos.
+  dotsContainer?.addEventListener("click", event => {
+
+    const button = event.target.closest("[data-dot]");
+
+    if (!button) return;
+
+    const newIndex = parseInt(
+      button.dataset.dot,
+      10
+    );
+
+    if (!Number.isFinite(newIndex)) return;
+
+    changeSlide(newIndex);
+    restartInterval();
+
+  });
+
+}
+
+
+/* =====================================
+   INICIAR AL CARGAR LA PÁGINA
+===================================== */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initMomentSlider
+);
+
 </script>
+
+</body>
+</html>
