@@ -331,32 +331,32 @@
 
 <article class="producto nuevo" data-codigo="CAD-009">
 <img src="CADENAS 2026/CAD-009.png" alt="CAD-009" loading="lazy">
-<h3>CAD-009</h3><p>$32.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-009',32000,'CADENAS 2026/CAD-009.png')">Agregar al carrito</button>
+<h3>CAD-009</h3><p>$35.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-009',35000,'CADENAS 2026/CAD-009.png')">Agregar al carrito</button>
 </article>
 
 <article class="producto nuevo" data-codigo="CAD-012">
 <img src="CADENAS 2026/CAD-012.png" alt="CAD-012" loading="lazy">
-<h3>CAD-012</h3><p>$28.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-012',28000,'CADENAS 2026/CAD-012.png')">Agregar al carrito</button>
+<h3>CAD-012</h3><p>$48.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-012',48000,'CADENAS 2026/CAD-012.png')">Agregar al carrito</button>
 </article>
 
 <article class="producto nuevo" data-codigo="CAD-014">
 <img src="CADENAS 2026/CAD-014.png" alt="CAD-014" loading="lazy">
-<h3>CAD-014</h3><p>$30.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-014',30000,'CADENAS 2026/CAD-014.png')">Agregar al carrito</button>
+<h3>CAD-014</h3><p>$48.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-014',48000,'CADENAS 2026/CAD-014.png')">Agregar al carrito</button>
 </article>
 
 <article class="producto nuevo" data-codigo="CAD-015">
 <img src="CADENAS 2026/CAD-015.png" alt="CAD-015" loading="lazy">
-<h3>CAD-015</h3><p>$28.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-015',28000,'CADENAS 2026/CAD-015.png')">Agregar al carrito</button>
+<h3>CAD-015</h3><p>$35.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-015',35000,'CADENAS 2026/CAD-015.png')">Agregar al carrito</button>
 </article>
 
 <article class="producto nuevo" data-codigo="CAD-016">
 <img src="CADENAS 2026/CAD-016.png" alt="CAD-016" loading="lazy">
-<h3>CAD-016</h3><p>$35.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-016',35000,'CADENAS 2026/CAD-016.png')">Agregar al carrito</button>
+<h3>CAD-016</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-016',28000,'CADENAS 2026/CAD-016.png')">Agregar al carrito</button>
 </article>
 
 <article class="producto nuevo" data-codigo="CAD-017">
@@ -379,8 +379,8 @@
 
 <article class="producto nuevo" data-codigo="CAD-025">
 <img src="CADENAS 2026/CAD-025.png" alt="CAD-025" loading="lazy">
-<h3>CAD-025</h3><p>$28.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-025',28000,'CADENAS 2026/CAD-025.png')">Agregar al carrito</button>
+<h3>CAD-025</h3><p>$30.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-025',30000,'CADENAS 2026/CAD-025.png')">Agregar al carrito</button>
 </article>
 
 <article class="producto nuevo" data-codigo="CAD-026">
@@ -391,8 +391,8 @@
 
 <article class="producto nuevo" data-codigo="CAD-027">
 <img src="CADENAS 2026/CAD-027.png" alt="CAD-027" loading="lazy">
-<h3>CAD-027</h3><p>$32.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-027',32000,'CADENAS 2026/CAD-027.png')">Agregar al carrito</button>
+<h3>CAD-027</h3><p>$28.000</p>
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('CAD-027',28000,'CADENAS 2026/CAD-027.png')">Agregar al carrito</button>
 </article>
 
 <article class="producto nuevo" data-codigo="CAD-023">
@@ -484,14 +484,40 @@
 <article class="producto nuevo" data-codigo="PUL-016">
 <img src="PULSERAS 2026/PUL-016.png" alt="PUL-016" loading="lazy">
 <h3>PUL-016</h3><p>$25.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-016',25000,'PULSERAS 2026/PUL-016.png')">Agregar al carrito</button>
+
+<div class="talla-pul016" role="radiogroup" aria-label="Elige el tamaño">
+  <span class="talla-pul016__titulo">Tamaño</span>
+  <label><input type="radio" name="talla-PUL-016" value="3mm" checked><span>3mm</span></label>
+  <label><input type="radio" name="talla-PUL-016" value="2mm"><span>2mm</span></label>
+</div>
+
+<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-016 - ' + this.closest('.producto').querySelector('input[name=talla-PUL-016]:checked').value,25000,'PULSERAS 2026/PUL-016.png')">Agregar al carrito</button>
 </article>
 
-<article class="producto nuevo" data-codigo="PUL-017">
-<img src="PULSERAS 2026/PUL-017.png" alt="PUL-017" loading="lazy">
-<h3>PUL-017</h3><p>$22.000</p>
-<button class="boton-carrito-elegante" type="button" onclick="addToCart('PUL-017',22000,'PULSERAS 2026/PUL-017.png')">Agregar al carrito</button>
-</article>
+<style>
+.talla-pul016{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 14px 12px}
+.talla-pul016__titulo{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-right:2px}
+.talla-pul016 label{position:relative;cursor:pointer}
+.talla-pul016 input{position:absolute;opacity:0;pointer-events:none}
+.talla-pul016 label span{display:inline-block;padding:7px 16px;border:1px solid rgba(201,165,107,.75);border-radius:999px;background:#fff;font-size:13px;transition:background .2s,color .2s}
+.talla-pul016 input:checked + span{background:#C9A56B;border-color:#C9A56B;color:#fff}
+.talla-pul016 input:focus-visible + span{outline:2px solid #C9A56B;outline-offset:2px}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var original = window.addToCart;
+  if (typeof original !== 'function' || original.__pul016) return;
+  window.addToCart = function (nombre) {
+    var args = Array.prototype.slice.call(arguments);
+    if (String(nombre).replace(/\s+/g, ' ').trim() === 'PUL-016') {
+      var sel = document.querySelector('input[name="talla-PUL-016"]:checked');
+      args[0] = 'PUL-016 - ' + (sel ? sel.value : '3mm');
+    }
+    return original.apply(this, args);
+  };
+  window.addToCart.__pul016 = true;
+});
+</script>
 
 <article class="producto nuevo" data-codigo="PUL-018">
 <img src="PULSERAS 2026/PUL-018.png" alt="PUL-018" loading="lazy">
