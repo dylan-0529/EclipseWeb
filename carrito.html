@@ -1,37 +1,33 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Carrito | E C L I P S E</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="style-v2.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <script src="carrito.js" defer></script>
   <script src="tienda-v2.js" defer></script>
 
-    <!-- Favicon básico -->
-<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-<!-- Icono para navegadores modernos -->
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-
-<!-- Icono para Apple -->
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <style>
     .boton-carrito-elegante {
       padding: 14px 28px;
       font-size: 1rem;
     }
 
-    /* Eliminar línea duplicada */
     .linea-final-carrito {
       display: none;
     }
 
-    /* Responsive para botones del carrito */
     @media (max-width: 600px) {
       .boton-cantidad {
         font-size: 14px !important;
@@ -40,17 +36,19 @@
       }
     }
   </style>
-  <!-- Navidad ECLIPSE: para desactivar, borrar estas 2 líneas -->
+
+  <!-- Navidad ECLIPSE: para desactivar, quitar estas dos líneas -->
   <link rel="stylesheet" href="navidad.css">
   <script src="navidad.js" defer></script>
 </head>
-<body class="page-carrito">
 
+<body class="page-carrito">
 
 <header>
   <h1 class="titulo">
-    <a href="index.html" style="text-decoration: none; color: inherit;">E C L I P S E</a>
+    <a href="index.html" style="text-decoration:none;color:inherit;">E C L I P S E</a>
   </h1>
+
   <nav class="menu">
     <a href="index.html" class="link-menu">Inicio</a>
     <a href="NEW.html" class="link-menu">NEW</a>
@@ -59,35 +57,52 @@
     <a href="cadenas.html" class="link-menu">Cadenas</a>
     <a href="earcuffs.html" class="link-menu">Earcuffs</a>
     <a href="pulseras.html" class="link-menu">Pulseras</a>
+    <a href="sets.html" class="link-menu">Sets</a>
     <a href="otros.html" class="link-menu">Otros</a>
     <a href="contacto.html" class="link-menu">Contacto</a>
-    <a href="carrito.html" class="link-menu activo"><i class="fas fa-shopping-cart"></i></a>
+    <a href="carrito.html" class="link-menu activo" aria-label="Carrito">
+      <i class="fas fa-shopping-cart"></i>
+    </a>
   </nav>
 </header>
 
 <main class="categoria">
-  <div style="text-align:center; margin: 40px 0;">
-    <img src="img/¿Cómo comprar página web ECLIPSE_.png" alt="Proceso de Compra" style="max-width: 100%; height: auto; aspect-ratio: 16/9;">
-  </div>
-<div id="checkout"></div>
 
-  <div id="cart"></div>
+  <div class="carrito-instrucciones" style="text-align:center; margin:40px 0 30px;">
+    <img
+      src="img/¿Cómo comprar página web ECLIPSE_.png"
+      alt="Proceso de compra en ECLIPSE"
+      style="display:block; width:100%; max-width:1000px; height:auto; aspect-ratio:16/9; object-fit:contain; margin:0 auto;"
+    >
+  </div>
+
+  <section id="checkout" aria-label="Finalizar compra"></section>
+  <div id="cart" aria-live="polite"></div>
+
 </main>
 
-<a href="https://wa.me/573003578712" target="_blank" class="whatsapp-float">
-  <img src="img/whatsapp-icon.png" alt="WhatsApp" />
+<a href="https://wa.me/573003578712" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+  <img src="img/whatsapp-icon.png" alt="WhatsApp">
+</a>
+
+<a href="carrito.html" class="carrito-float" title="Ver carrito" aria-label="Ver carrito">
+  <i class="fas fa-shopping-cart"></i>
+  <span id="contador-carrito">0</span>
 </a>
 
 <script>
-  window.addEventListener("DOMContentLoaded", () => {
-    if (typeof renderCart === 'function') {
-      renderCart('cart');
-    }
-
-    window.addEventListener("scroll", function () {
-      const header = document.querySelector("header");
+  window.addEventListener("scroll", function () {
+    const header = document.querySelector("header");
+    if (header) {
       header.classList.toggle("scrolled", window.scrollY > 50);
-    });
+    }
+  });
+
+  const currentPage = window.location.pathname.split("/").pop() || "carrito.html";
+  document.querySelectorAll(".link-menu").forEach(link => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("activo");
+    }
   });
 </script>
 
