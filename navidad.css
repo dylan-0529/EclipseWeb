@@ -380,10 +380,74 @@ html.xmas {
 .xmas .contacto-note { border-color: rgba(201, 165, 107, .5); }
 .xmas .contacto-card:hover { border-color: var(--xg); box-shadow: 0 0 0 1px rgba(201, 165, 107, .6), 0 0 28px rgba(232, 213, 168, .5), 0 16px 34px rgba(10, 31, 23, .15); }
 
-/* Carrito / checkout: intensidad reducida a propósito */
-.xmas .checkout-card { border: 1px solid rgba(201, 165, 107, .45); }
-.xmas-lite .xs2, .xmas-lite .xs3 { display: none; }
-.xmas-lite .xs1 { opacity: .5; }
+/* Carrito / checkout — misma identidad navideña que el resto de ECLIPSE */
+.xmas .checkout-wrap { color: var(--xp1); }
+.xmas .checkout-card {
+  background: linear-gradient(180deg, var(--xiv2), var(--xiv));
+  border: 1px solid rgba(201, 165, 107, .55);
+  box-shadow: 0 14px 34px rgba(10, 31, 23, .12), inset 0 1px 0 #fff;
+}
+.xmas .checkout-title { color: var(--xp1); }
+.xmas .checkout-sub { color: rgba(18, 58, 43, .72); }
+.xmas .cart-row {
+  background: rgba(255, 253, 248, .9);
+  border-color: rgba(201, 165, 107, .38);
+}
+.xmas .cart-row__name { color: var(--xp1); }
+.xmas .cart-row__meta { color: #5a1522; }
+.xmas .qtybtn {
+  background: linear-gradient(135deg, var(--xp2), var(--xp1));
+  color: var(--xg3);
+  border: 1px solid var(--xg);
+}
+.xmas .qtybtn:hover {
+  background: linear-gradient(135deg, var(--xb2), var(--xb));
+  border-color: var(--xg2);
+}
+.xmas .trash { color: var(--xb2); }
+.xmas .cart-total {
+  border-color: rgba(201, 165, 107, .45);
+  color: var(--xp1);
+}
+.xmas .cart-total__row--final {
+  color: var(--xb2);
+  border-top-color: rgba(201, 165, 107, .55);
+}
+.xmas .field span { color: var(--xp1); }
+.xmas .field input,
+.xmas .field textarea,
+.xmas #wa-preview {
+  background: #fffdf8;
+  border: 1px solid rgba(201, 165, 107, .55);
+  color: var(--xp1);
+}
+.xmas .field input:focus,
+.xmas .field textarea:focus,
+.xmas #wa-preview:focus {
+  border-color: var(--xg);
+  box-shadow: 0 0 0 3px rgba(201, 165, 107, .16);
+}
+.xmas .btn-checkout.btn-primary {
+  background: linear-gradient(135deg, var(--xp2), var(--xp1));
+  color: var(--xg3);
+  border: 1px solid var(--xg);
+}
+.xmas .btn-checkout.btn-primary:hover {
+  background: linear-gradient(135deg, var(--xb2), var(--xb));
+  border-color: var(--xg2);
+}
+.xmas .btn-checkout.btn-soft,
+.xmas .btn-mini {
+  background: linear-gradient(135deg, var(--xiv2), #F3E4BC);
+  border: 1px solid var(--xg);
+  color: var(--xp1);
+}
+.xmas .preview {
+  background: rgba(201, 165, 107, .08);
+  border-color: rgba(201, 165, 107, .4);
+}
+.xmas .preview__head { color: var(--xp1); }
+.xmas .fineprint { color: rgba(18, 58, 43, .68); }
 
 /* Pausa cuando la pestaña no está visible */
 .xmas-paused :is(.xs, .xb, .xsp, .xsw, .xmas-garland *, .home-hero__eclipse, .titulo a),
